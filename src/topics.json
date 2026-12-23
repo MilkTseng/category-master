@@ -1,0 +1,2274 @@
+[
+	{
+		"zh": "動物",
+		"en": "animals",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "路名",
+		"en": "streets",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "電影",
+		"en": "movies",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "語言",
+		"en": "languages",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "職業",
+		"en": "occupations",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "國家",
+		"en": "countries",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "名人",
+		"en": "celebrities",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "虛擬角色",
+		"en": "fictional characters",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "網站",
+		"en": "websites",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "大學",
+		"en": "universities",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "成語",
+		"en": "idioms",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "諺語",
+		"en": "sayings",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "電視節目",
+		"en": "TV shows",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "餐廳",
+		"en": "restaurants",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "車站",
+		"en": "stations",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "食物",
+		"en": "foods",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "運動",
+		"en": "sports",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "遊戲",
+		"en": "games",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "場所",
+		"en": "places",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "品牌",
+		"en": "brands",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "公司",
+		"en": "companies",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "姓氏",
+		"en": "last names",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "知名地標",
+		"en": "famous landmarks",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "書名",
+		"en": "books",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "運動員",
+		"en": "athletes",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "電子遊戲",
+		"en": "video games",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "歌手",
+		"en": "singers",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "流行歌",
+		"en": "pop songs",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "植物",
+		"en": "plants",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "藝術家",
+		"en": "artists",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "影集/連續劇",
+		"en": "TV series",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "衣物",
+		"en": "clothes",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "哺乳類",
+		"en": "mammals",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "網紅",
+		"en": "online celebrities",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "城市",
+		"en": "cities",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "男演員",
+		"en": "male actors",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "女演員",
+		"en": "female actors",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "應用程式",
+		"en": "apps",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "日常用品",
+		"en": "everyday items",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "交通工具",
+		"en": "vehicles",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "飲料",
+		"en": "beverages",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "工具",
+		"en": "tools",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "蔬菜",
+		"en": "vegetables",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "水果",
+		"en": "fruits",
+		"category": "一般主題",
+		"breadth": "1廣泛",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答", "五言六色"]
+	},
+	{
+		"zh": "身體疾病",
+		"en": "physical illnesses",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "貨幣",
+		"en": "currencies",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "樹",
+		"en": "trees",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "山",
+		"en": "mountains",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "花",
+		"en": "flowers",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "電子產品",
+		"en": "electronic devices",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "昆蟲",
+		"en": "insects",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "魚類",
+		"en": "fishes",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "武器",
+		"en": "weapons",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "科學名詞",
+		"en": "scientific terms",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "動漫",
+		"en": "animes",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "河川",
+		"en": "rivers",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "反派角色",
+		"en": "villains",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "零食品牌",
+		"en": "snack brands",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "湖泊",
+		"en": "lakes",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "歷史人物",
+		"en": "historical figures",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "航空公司",
+		"en": "airlines",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "喜劇演員",
+		"en": "comedians",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "無脊椎動物",
+		"en": "invertebrates",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "科學家",
+		"en": "scientists",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "奧運選手",
+		"en": "Olympic athletes",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "企業家",
+		"en": "entrepreneurs",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "雜誌",
+		"en": "magazines",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "知名樂團",
+		"en": "famous bands",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "報紙",
+		"en": "newspapers",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "神明",
+		"en": "deities",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "足球選手",
+		"en": "football players",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "節目主持人",
+		"en": "show hosts",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "鳥類",
+		"en": "birds",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "服飾品牌",
+		"en": "clothing brands",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "音樂家",
+		"en": "musicians",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "化學元素",
+		"en": "elements",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "詩人",
+		"en": "poets",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "汽車品牌",
+		"en": "car brands",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "作家",
+		"en": "authors",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "本土品牌",
+		"en": "local brands",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "博物館",
+		"en": "museums",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "島嶼",
+		"en": "islands",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "海灘",
+		"en": "beaches",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "畫家",
+		"en": "painters",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "藥物",
+		"en": "medicines",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "電影導演",
+		"en": "movie directors",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "橋樑名",
+		"en": "bridge names",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "政治人物",
+		"en": "politicians",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "作曲家",
+		"en": "composers",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "國家公園",
+		"en": "national parks",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "球類",
+		"en": "balls",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "冷凍食品",
+		"en": "frozen foods",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "體育用語",
+		"en": "sports terms",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "水族館動物",
+		"en": "aquarium animals",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "速食店",
+		"en": "fast food restaurants",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "桌遊",
+		"en": "board games",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "節日",
+		"en": "holidays",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "百貨公司",
+		"en": "department stores",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "海鮮",
+		"en": "seafoods",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "超能力",
+		"en": "superpowers",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "清潔用品",
+		"en": "cleaning products",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "冰淇淋口味",
+		"en": "ice cream flavors",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "迪士尼電影",
+		"en": "Disney movies",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "麵包",
+		"en": "bread",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "童話故事",
+		"en": "fairy tales",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "交響樂團的樂器",
+		"en": "orchestral instruments",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "垃圾食物",
+		"en": "junk foods",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "動物園的動物",
+		"en": "zoo animals",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "學科",
+		"en": "academic subjects",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "歐洲國家",
+		"en": "European countries",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "亞洲國家",
+		"en": "Asian countries",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "非洲國家",
+		"en": "African countries",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "身體部位",
+		"en": "body parts",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "音樂劇",
+		"en": "musicals",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "天災",
+		"en": "natural disasters",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "壞習慣",
+		"en": "bad habits",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "連鎖店",
+		"en": "chain stores",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "糖果",
+		"en": "candies",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "恐龍",
+		"en": "dinosaurs",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "音樂類型",
+		"en": "types of music",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "天氣現象",
+		"en": "weather phenomena",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "調味料",
+		"en": "condiments",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "鞋子",
+		"en": "shoes",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "捷運站",
+		"en": "metro stations",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "手動工具",
+		"en": "hand tools",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "電動工具",
+		"en": "power tools",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "早餐食物",
+		"en": "breakfast foods",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "港式茶點",
+		"en": "dim sum",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "文具",
+		"en": "stationery",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "心理疾病",
+		"en": "mental illnesses",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "甜點",
+		"en": "desserts",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "家具",
+		"en": "furniture",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "肉類",
+		"en": "meats",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "實境秀",
+		"en": "reality shows",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "舞蹈",
+		"en": "dances",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "神話生物",
+		"en": "mythological creatures",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "童話人物",
+		"en": "fairy tale characters",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "動物叫聲",
+		"en": "animal sounds",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "寶石",
+		"en": "gemstones",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "電台",
+		"en": "radio stations",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "烹飪方式",
+		"en": "cooking methods",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "披薩配料",
+		"en": "pizza toppings",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "熱飲",
+		"en": "hot beverages",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "卡牌遊戲",
+		"en": "card games",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "全穀根莖類",
+		"en": "grains and starches",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "乳製品",
+		"en": "dairy products",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "冰淇淋品牌",
+		"en": "ice cream brands",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "名畫",
+		"en": "famous paintings",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "零食",
+		"en": "snacks",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "戶外活動",
+		"en": "outdoor activities",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "武術",
+		"en": "martial arts",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "韓團",
+		"en": "K-pop groups",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "超級英雄",
+		"en": "superheroes",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "廚房用具",
+		"en": "kitchen utensils",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "奧運項目",
+		"en": "Olympic sports",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "鬼怪",
+		"en": "ghosts and monsters",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "電腦部件",
+		"en": "computer parts",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "新聞網站",
+		"en": "news websites",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "韓劇",
+		"en": "Korean dramas",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "科幻電影",
+		"en": "sci-fi movies",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "汽車部件",
+		"en": "car parts",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "玩具",
+		"en": "toys",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "樂器",
+		"en": "musical instruments",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "爬蟲類",
+		"en": "reptiles",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "情緒",
+		"en": "emotions",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "夜市小吃",
+		"en": "night market snacks",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "兒歌",
+		"en": "children’s songs",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "恐怖片",
+		"en": "horror movies",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "醬料",
+		"en": "sauces",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "電影系列",
+		"en": "movie franchises",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "喜劇片",
+		"en": "comedies",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "犯罪行為",
+		"en": "crimes",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "家電用品",
+		"en": "home appliances",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "吉祥物",
+		"en": "mascots",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "舞蹈動作",
+		"en": "dance moves",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "酒精飲料",
+		"en": "alcoholic beverages",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "飲料店",
+		"en": "tea shops",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "手搖飲",
+		"en": "tea shop drinks",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "廣告標語",
+		"en": "ad slogans",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "餐具",
+		"en": "tableware",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "顏色",
+		"en": "colors",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "時間",
+		"en": "time",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "形狀",
+		"en": "shapes",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "一次性用品",
+		"en": "disposable items",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "單位",
+		"en": "units",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "量詞",
+		"en": "measure words",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "小說",
+		"en": "novels",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "容器",
+		"en": "containers",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "火鍋料",
+		"en": "hot pot ingredients",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "速食",
+		"en": "fast food",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "素食",
+		"en": "vegetarian food",
+		"category": "一般主題",
+		"breadth": "2中等",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "醫療器材",
+		"en": "medical devices",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "科學儀器",
+		"en": "scientific instruments",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "歌劇",
+		"en": "operas",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "恐懼症",
+		"en": "phobias",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "皮克斯電影",
+		"en": "Pixar movies",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "釣魚用具",
+		"en": "fishing gear",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "寄生蟲",
+		"en": "parasites",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "蛇",
+		"en": "snakes",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "洗衣精品牌",
+		"en": "laundry detergent brands",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "咖啡飲品",
+		"en": "coffee drinks",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "牙膏品牌",
+		"en": "toothpaste brands",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "帽子",
+		"en": "hats",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "偵探",
+		"en": "detectives",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "兩棲類",
+		"en": "amphibians",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "魔術師",
+		"en": "magicians",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "交通標誌",
+		"en": "traffic signs",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "泡麵品牌",
+		"en": "instant noodle brands",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "美髮產品",
+		"en": "hair products",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "船",
+		"en": "boats",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "洗髮精品牌",
+		"en": "shampoo brands",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "虛構機器人",
+		"en": "fictional robots",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "已滅絕生物",
+		"en": "extinct species",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "運動鞋品牌",
+		"en": "sneaker brands",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "犬種",
+		"en": "dog breeds",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "籃球隊",
+		"en": "basketball teams",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "棒球隊",
+		"en": "baseball teams",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "茶",
+		"en": "teas",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "嬰兒玩具",
+		"en": "baby toys",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "家中害蟲",
+		"en": "household pests",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "新年吉祥話",
+		"en": null,
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "限中文",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "食用油",
+		"en": "cooking oils",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "果醬",
+		"en": "jam",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "瓜類",
+		"en": "melons",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "星球",
+		"en": "planets",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "潛水裝備",
+		"en": "scuba gear",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "宗教",
+		"en": "religions",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "豆類",
+		"en": "beans",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "堅果",
+		"en": "nuts",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "海洋",
+		"en": "oceans",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "標點符號",
+		"en": "punctuation marks",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "星座",
+		"en": "constellations",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "寵物",
+		"en": "pets",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "會飛的交通工具",
+		"en": "flying vehicles",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "詞性",
+		"en": "parts of speech",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "家裡的空間",
+		"en": "rooms in a house",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "天氣",
+		"en": "weather",
+		"category": "一般主題",
+		"breadth": "3特定",
+		"language": "中英皆可",
+		"games": ["卡詞對決", "傳炸彈", "注音搶答"]
+	},
+	{
+		"zh": "以非人類為主角的電影",
+		"en": "movies with non-human protagonists",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "可以打破的東西",
+		"en": "things you can break",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "三個字以上的水果",
+		"en": "fruits with 3 or more syllables",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "愚蠢的死法",
+		"en": "dumb ways to die",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "電影台詞",
+		"en": "movie quotes",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "遲到的理由",
+		"en": "reasons why you're late",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "有按鈕的東西",
+		"en": "things with buttons",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "會震動的東西",
+		"en": "things that vibrate",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "通常是紅色的東西",
+		"en": "things that are usually red",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "有魔法的電影",
+		"en": "movies with magic",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "關於戰爭的電影",
+		"en": "movies about war",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "名字有顏色的歌手或樂團",
+		"en": "singers or bands whose names have colors",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "有機器人的電影",
+		"en": "movies with robots",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "在超商可以做的事",
+		"en": "things you can do at convenience stores",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "在超商買得到的東西",
+		"en": "things you can buy at convenience stores",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "催淚的電影",
+		"en": "tearjecker movies",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "防水的東西",
+		"en": "waterproof items",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "ㄅ開頭的品牌",
+		"en": "brands starting with A",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["舉一不反三"]
+	},
+	{
+		"zh": "ㄦ開頭的詞",
+		"en": "words starting with Z",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["舉一不反三"]
+	},
+	{
+		"zh": "適合約會的地點",
+		"en": "date locations",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "非犯罪的違法的行為",
+		"en": "illegal but non-criminal acts",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "需要裝電池的東西",
+		"en": "things that need batteries",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "會用完的東西",
+		"en": "things you run out of",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "會生吃的食物",
+		"en": "foods eaten raw",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "可以租的東西",
+		"en": "things you rent",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "會飄/漂的東西",
+		"en": "things that float",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "用雙手才能做的事",
+		"en": "things you do with both hands",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "外來語",
+		"en": "loanwords",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "上面有數字的物品",
+		"en": "items with numbers on them",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "通常是圓形的東西",
+		"en": "things that are usually round",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三", "五言六色"]
+	},
+	{
+		"zh": "通常是方形的東西",
+		"en": "things that are usually square",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三", "五言六色"]
+	},
+	{
+		"zh": "會飛的東西",
+		"en": "things that fly",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三", "五言六色"]
+	},
+	{
+		"zh": "在好市多買得到的東西",
+		"en": "things you can buy at Costco",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "鹹的食物",
+		"en": "foods that are salty",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "用嘴巴才能做的事",
+		"en": "things you do with your mouth",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "一片一片的東西",
+		"en": "things counted with pieces",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "一顆一顆的東西",
+		"en": null,
+		"category": "創意主題",
+		"breadth": null,
+		"language": "限中文",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "一根一根的東西",
+		"en": null,
+		"category": "創意主題",
+		"breadth": null,
+		"language": "限中文",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "一雙一雙的東西",
+		"en": "things counted with pairs",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "台幣一百元內的物品",
+		"en": "items that cost less than 5 USD",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三", "五言六色"]
+	},
+	{
+		"zh": "通常是綠色的東西",
+		"en": "things that are usually green",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "浴室會有的東西",
+		"en": "things in a bathroom",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三", "五言六色"]
+	},
+	{
+		"zh": "在這個房間的東西",
+		"en": "things in this room",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "由書改編的電影",
+		"en": "movies based on books",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三"]
+	},
+	{
+		"zh": "冰箱會有的東西",
+		"en": "things in a fridge",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三", "五言六色"]
+	},
+	{
+		"zh": "海裡會有的東西",
+		"en": "things in the ocean",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三", "五言六色"]
+	},
+	{
+		"zh": "天空中會有的東西",
+		"en": "things in the sky",
+		"category": "創意主題",
+		"breadth": null,
+		"language": "中英皆可",
+		"games": ["傳炸彈", "注音搶答", "舉一不反三", "五言六色"]
+	}
+]

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-Hant">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#eeeaff" />
+		<title>主題王 Category Master｜多人連線桌遊</title>
+		<link rel="stylesheet" href="/client/style.css" />
+		<script type="module" src="/client/app.ts"></script>
+	</head>
+	<body>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<defs>
+				<symbol id="star" viewBox="0 0 42 46">
+					<path
+						d="M21 2Q24 20 40 23Q24 26 21 44Q18 26 2 23Q18 20 21 2Z"
+						fill="var(--gold)"
+						stroke="currentColor"
+						stroke-width="3"
+						stroke-linejoin="round"
+					/>
+				</symbol>
+				<symbol id="crown" viewBox="0 0 90 60">
+					<g stroke="currentColor" stroke-width="5" stroke-linejoin="round">
+						<path fill="var(--gold)" d="M14 54 6 13 30 29 45 5 60 29 84 13 76 54Z" />
+						<path d="M14 44H76" />
+						<path stroke="white" stroke-linecap="round" d="m18 29 2 7" />
+					</g>
+				</symbol>
+				<symbol id="person" viewBox="0 0 24 24">
+					<circle cx="12" cy="7" r="4" />
+					<path d="M4 21v-2a8 7 0 0 1 16 0v2Z" />
+				</symbol>
+				<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7" /></symbol>
+			</defs>
+		</svg>
+		<main>
+			<section id="home">
+				<div class="brand">
+					<svg class="crown" aria-hidden="true"><use href="#crown" /></svg>
+					<h1 aria-label="主題王"><span>主</span><span>題</span><span>王</span></h1>
+					<div class="english">CATEGORY MASTER</div>
+					<svg class="spark" aria-hidden="true"><use href="#star" /></svg>
+					<svg class="spark small" aria-hidden="true"><use href="#star" /></svg>
+				</div>
+				<div class="table">
+					<svg class="friends" viewBox="0 0 560 154" aria-hidden="true">
+						<g
+							stroke="currentColor"
+							stroke-width="4"
+							stroke-linejoin="round"
+							stroke-linecap="round"
+						>
+							<g transform="translate(48 47) rotate(-17)">
+								<rect x="0" y="0" rx="16" width="95" height="117" fill="var(--pink)" />
+								<path d="M10 24V17Q10 10 18 10H25" stroke="white" fill="none" />
+								<g
+									id="title-smile"
+									stroke="currentColor"
+									stroke-width="4"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M31 33v8m36-8v8" />
+									<path d="M40 43q10 16 19 0Z" fill="#fff" />
+								</g>
+								<path stroke="var(--rose)" stroke-width="7" d="M19 48h7m46 0h7" />
+							</g>
+							<g transform="translate(414 20) rotate(16)">
+								<rect rx="16" width="95" height="117" fill="var(--mint)" />
+								<path d="M69 10H78Q85 10 85 17V24" stroke="white" fill="none" />
+								<g
+									id="title-wink"
+									stroke="currentColor"
+									stroke-width="4"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								>
+									<path d="M28 34v8M69 33L59 38L69 43M38 44q8 11 15 0" fill="none" />
+								</g>
+								<path stroke="var(--pink)" stroke-width="7" d="M15 48h7m46 0h7" />
+							</g>
+							<path d="m31 61-16-5m25-10L29 32m498 38 18-6m-26-12 11-15" />
+						</g>
+					</svg>
+					<form class="panel" id="entry">
+						<div class="switch">
+							<button id="create" type="button" aria-pressed="true">建立房間</button>
+							<button id="join" type="button" aria-pressed="false">加入房間</button>
+						</div>
+						<label for="nickname">你的暱稱</label>
+						<div class="field">
+							<svg class="icon"><use href="#person" /></svg>
+							<input
+								id="nickname"
+								autocomplete="nickname"
+								maxlength="12"
+								required
+								placeholder="輸入暱稱"
+							/>
+						</div>
+						<fieldset id="avatars"><legend>選擇頭像</legend></fieldset>
+						<div id="codeField" hidden>
+							<label for="code">房間代碼</label>
+							<input
+								id="code"
+								inputmode="numeric"
+								pattern="[0-9]{4}"
+								maxlength="4"
+								placeholder="輸入 4 位數字"
+								autocomplete="off"
+							/>
+						</div>
+						<button class="primary" id="submit">
+							<span id="action">建立房間</span><svg class="icon"><use href="#arrow" /></svg>
+						</button>
+					</form>
+				</div>
+				<p class="hint" id="hint">建立房間後，分享代碼邀請朋友加入</p>
+			</section>
+			<section id="room" hidden>
+				<header>
+					<b
+						><svg><use href="#crown" /></svg> 主題王</b
+					><button id="leave">離開房間</button>
+				</header>
+				<div class="panel">
+					<div class="room-code">
+						<button id="sound" hidden aria-pressed="true" aria-label="音效" title="關閉音效">
+							<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+								<path d="M3 9h4l5-4v14l-5-4H3Z" />
+								<path class="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12" />
+								<path class="mute" d="m16 10 5 5m0-5-5 5" />
+							</svg>
+						</button>
+						<small id="roomLabel">房間代碼</small>
+						<strong id="number"></strong>
+						<span id="status" role="status"></span>
+					</div>
+					<hr />
+					<div id="roster">
+						<h2>房間成員 <small id="count"></small></h2>
+						<ul id="players" aria-live="polite"></ul>
+						<hr />
+					</div>
+					<div id="lobby">
+						<h2>選擇遊戲</h2>
+						<p id="guide"></p>
+						<div id="choices"></div>
+					</div>
+					<div id="stage" hidden>
+						<div id="emblem"></div>
+						<h2 id="title"></h2>
+						<div id="wheel" hidden>
+							<div id="hostActions" hidden>
+								<button class="primary" id="openSettings" aria-haspopup="dialog">
+									遊戲設定 <small id="configSummary"></small>
+								</button>
+								<button class="primary" id="start" disabled>開始遊戲</button>
+							</div>
+							<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+								<div class="dialogHeader">
+									<h2 id="settingsTitle">遊戲設定</h2>
+									<button id="cancelSettings" aria-label="取消變更">×</button>
+								</div>
+								<form id="settings">
+									<label
+										>語言<select id="language">
+											<option value="zh">中文</option>
+											<option value="en">英文</option>
+										</select></label
+									>
+									<div id="filters"></div>
+									<small id="selection" role="status"></small>
+									<label class="slider"
+										><span>每人秒數 <output id="secondsValue" for="seconds">10 秒</output></span>
+										<span class="ticks" id="secondsTicks" aria-hidden="true"></span
+										><input id="seconds" type="range" min="5" max="30" step="5" value="10"
+									/></label>
+									<label class="slider"
+										><span>遊戲局數 <output id="roundsValue" for="rounds">3 局</output></span>
+										<span class="ticks" id="roundsTicks" aria-hidden="true"></span
+										><input id="rounds" type="range" min="1" max="10" step="1" value="3"
+									/></label>
+									<button class="primary" id="applySettings">儲存設定</button>
+								</form>
+							</dialog>
+							<button class="primary" id="ready" hidden>準備</button>
+							<p id="instructions"></p>
+							<section id="results" hidden>
+								<svg width="70" height="62" aria-hidden="true"><use href="#crown" /></svg>
+								<h2>冠軍</h2>
+								<div id="winners" role="status"></div>
+								<div id="scores"></div>
+							</section>
+							<div id="board" hidden>
+								<div id="intro" hidden>
+									<div id="shade"></div>
+									<strong id="countdown" role="status"></strong>
+									<div id="reveal"></div>
+								</div>
+								<small id="round"></small>
+								<h2 id="topic"></h2>
+								<div id="turn" role="status"></div>
+								<div id="relay">
+									<div id="runners"></div>
+									<div id="parcel" aria-hidden="true">
+										<div id="fuse"><i></i></div>
+										<svg viewBox="0 0 52 52" width="36" height="36">
+											<path d="M25 14Q23 3 35 4" stroke="var(--ink)" stroke-width="4" fill="none" />
+											<rect
+												x="17"
+												y="9"
+												width="18"
+												height="10"
+												rx="3"
+												fill="var(--gold)"
+												stroke="var(--ink)"
+												stroke-width="3"
+											/>
+											<circle
+												cx="26"
+												cy="31"
+												r="19"
+												fill="var(--ink)"
+												stroke="var(--ink)"
+												stroke-width="3"
+											/>
+											<path
+												d="M13 29Q15 20 24 19"
+												fill="none"
+												stroke="var(--lilac)"
+												stroke-width="4"
+												stroke-linecap="round"
+											/>
+											<path d="M29 22L20 33H26L23 41L34 29H28Z" fill="var(--gold)" />
+										</svg>
+										<div id="blast"></div>
+									</div>
+								</div>
+								<div id="previous">
+									<div id="speech"><b id="initial"></b><span id="last"></span></div>
+									<button id="challenge">質疑</button>
+								</div>
+								<div id="decision" hidden>
+									<div class="votes">
+										<button id="valid">答案有效</button><button id="invalid">答案無效</button>
+									</div>
+									<p id="voted"></p>
+									<button id="cancelChallenge">取消質疑</button>
+								</div>
+								<div id="phaseClock"></div>
+								<button class="primary" id="nextRound">下一題</button>
+								<div id="letters"></div>
+								<input
+									id="answer"
+									placeholder="答案（選填，請先打字）"
+									aria-label="答案（選填）"
+									maxlength="40"
+									autocomplete="off"
+								/>
+
+								<p id="feedback" role="status"></p>
+								<details id="history">
+									<summary>本局答題紀錄</summary>
+									<div id="records"></div>
+								</details>
+							</div>
+						</div>
+						<p id="placeholder">已進入遊戲準備畫面。<br />正式玩法尚未開放。</p>
+						<button class="primary" id="back">返回大廳</button>
+						<p id="waiting">等待房主返回大廳</p>
+					</div>
+				</div>
+			</section>
+			<p id="notice" role="alert"></p>
+		</main>
+	</body>
+</html>
