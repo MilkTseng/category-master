@@ -20,12 +20,15 @@ export type Snapshot = {
 	host: string;
 	game: Game | null;
 	wheel?: Wheel;
+	anomia?: Anomia;
 	topicCounts?: Record<"zh" | "en", Record<string, number>>;
+	anomiaTopicCounts?: Record<"zh" | "en", Record<string, number>>;
 	now?: number;
 };
 export type Session = { code: string; token: string };
 export type Command =
 	| WheelCommand
+	| AnomiaCommand
 	| { type: "enter"; name: string; avatar?: number }
 	| { type: "resume"; token: string }
 	| { type: "select"; game: Game | null }
@@ -44,6 +47,7 @@ export const alphabets = {
 	zh: rows.zh.join(""),
 	en: rows.en.join(""),
 };
+export const anomiaQuestionCounts = [25, 50, 75, 100, 125, 150, 175, 200] as const;
 export type Settings = {
 	language: keyof typeof alphabets;
 	filters: Array<string>;
@@ -80,3 +84,36 @@ export type Wheel = Settings & {
 	votes: Record<string, boolean>;
 	paused: number;
 };
+export type AnomiaCard = {
+	topic?: string;
+	symbols: Array<number>;
+	wild: boolean;
+};
+export type Anomia = {
+	phase: "play" | "duel" | "finished";
+	mode: "online" | "table";
+	playerOrder: Array<string>;
+	language: "zh" | "en";
+	filters: Array<string>;
+	questions: number;
+	wildcards: boolean;
+	symbolCount: number;
+	turn: string;
+	active: string;
+	drawCount: number;
+	chain?: boolean;
+	players: Array<{ id: string; top: AnomiaCard | null; won: number }>;
+	duel?: [string, string];
+};
+export type AnomiaSettings = {
+	mode: "online" | "table";
+	playerOrder: Array<string>;
+	language: "zh" | "en";
+	filters: Array<string>;
+	questions: number;
+	wildcards: boolean;
+};
+export type AnomiaCommand =
+	| ({ type: "anomiaStart" } & AnomiaSettings)
+	| { type: "anomiaDraw"; turn: string }
+	| { type: "anomiaResult"; turn: string; winner: string };

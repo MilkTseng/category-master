@@ -452,14 +452,16 @@ li small {
 	flex-direction: column;
 	overflow-wrap: anywhere;
 }
-#settings {
+#settings,
+#anomiaSettings {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 14px;
 	text-align: left;
 	margin: 16px 0;
 }
-#settings label {
+#settings label,
+#anomiaSettings label {
 	display: grid;
 	gap: 6px;
 	margin: 0;
@@ -476,11 +478,25 @@ li small {
 	padding: 8px;
 	height: 46px;
 }
-#settings button {
+#anomiaSettings select,
+#anomiaSettings input:not([type="checkbox"]) {
+	font: inherit;
+	color: inherit;
+	width: 100%;
+	min-width: 0;
+	background: #f6f4ff;
+	border: 2px solid var(--ink);
+	border-radius: 12px;
+	padding: 8px;
+	height: 46px;
+}
+#settings button,
+#anomiaSettings button {
 	grid-column: 1/-1;
 	margin-top: 4px;
 }
-#settings button:disabled {
+#settings button:disabled,
+#anomiaSettings button:disabled {
 	background: var(--soft-purple);
 }
 
@@ -845,7 +861,8 @@ main:has(#board:not([hidden])) {
 	margin-top: 16px;
 }
 
-#settings .slider {
+#settings .slider,
+#anomiaSettings .slider {
 	grid-column: 1/-1;
 	gap: 0;
 }
@@ -860,6 +877,15 @@ main:has(#board:not([hidden])) {
 	font-variant-numeric: tabular-nums;
 }
 #settings input[type="range"] {
+	height: 34px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	accent-color: var(--purple);
+	cursor: pointer;
+	margin: 0;
+}
+#anomiaSettings input[type="range"] {
 	height: 34px;
 	padding: 0;
 	border: 0;
@@ -1048,7 +1074,8 @@ main:has(#board:not([hidden])) {
 	}
 }
 
-#settings .ticks {
+#settings .ticks,
+#anomiaSettings .ticks {
 	display: flex;
 	justify-content: space-between;
 	margin: 9px 8px 0;
@@ -1141,25 +1168,31 @@ legend {
 	margin-left: auto;
 }
 #settings > label:first-child,
+#anomiaSettings > label:first-child,
 #filters,
-#selection {
+#anomiaFilters,
+#selection,
+#anomiaSelection {
 	grid-column: 1/-1;
 }
 #filters,
-#drawFilters {
+#drawFilters,
+#anomiaFilters {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	align-items: start;
 	gap: 12px;
 }
 #filters fieldset,
-#drawFilters fieldset {
+#drawFilters fieldset,
+#anomiaFilters fieldset {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 6px;
 }
 #settings #filters label,
-#drawFilters label {
+#drawFilters label,
+#anomiaSettings #anomiaFilters label {
 	display: flex;
 	align-items: center;
 	gap: 4px;
@@ -1170,7 +1203,8 @@ legend {
 	cursor: pointer;
 }
 #filters input,
-#drawFilters input {
+#drawFilters input,
+#anomiaFilters input {
 	width: 15px;
 	height: 15px;
 	margin: 0;
@@ -1179,16 +1213,19 @@ legend {
 	cursor: pointer;
 }
 #filters label:has(:checked:not(:disabled)),
-#drawFilters label:has(:checked:not(:disabled)) {
+#drawFilters label:has(:checked:not(:disabled)),
+#anomiaFilters label:has(:checked:not(:disabled)) {
 	color: #5034ce;
 	background: var(--soft-purple);
 	border-color: var(--lilac);
 }
-#filters label:has(:disabled) {
+#filters label:has(:disabled),
+#anomiaFilters label:has(:disabled) {
 	opacity: 0.5;
 	cursor: default;
 }
-#selection {
+#selection,
+#anomiaSelection {
 	color: var(--purple);
 	font-size: 13px;
 }
@@ -1268,7 +1305,8 @@ body:has(#room:not([hidden]) #intro:not([hidden])) {
 	margin-top: 14px;
 }
 #rangeDialog,
-#settingsDialog {
+#settingsDialog,
+#anomiaSettingsDialog {
 	width: min(420px, calc(100% - 24px));
 	max-height: 90svh;
 	overscroll-behavior: contain;
@@ -1280,7 +1318,8 @@ body:has(#room:not([hidden]) #intro:not([hidden])) {
 	padding: 18px;
 }
 #rangeDialog::backdrop,
-#settingsDialog::backdrop {
+#settingsDialog::backdrop,
+#anomiaSettingsDialog::backdrop {
 	background: rgb(24 19 53 / 65%);
 }
 body:has(dialog[open]) {
@@ -1291,11 +1330,13 @@ body:has(dialog[open]) {
 	align-items: center;
 	justify-content: space-between;
 }
-#stage #settingsTitle {
+#stage #settingsTitle,
+#stage #anomiaSettingsTitle {
 	font-size: 22px;
 }
 #cancelRange,
-#cancelSettings {
+#cancelSettings,
+#anomiaCancelSettings {
 	font-size: 25px;
 	border-radius: 50%;
 	width: 36px;
@@ -1306,7 +1347,14 @@ body:has(dialog[open]) {
 	gap: 10px;
 	margin: 10px 0 0;
 }
+#anomiaSettingsDialog #anomiaSettings {
+	gap: 10px;
+	margin: 10px 0 0;
+}
 #applySettings {
+	height: 46px;
+}
+#anomiaApplySettings {
 	height: 46px;
 }
 
@@ -1323,6 +1371,631 @@ body:has(dialog[open]) {
 }
 #sound[aria-pressed="false"] {
 	color: var(--ink);
+}
+
+#anomia {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+#anomiaSetup {
+	text-align: left;
+}
+#anomiaOpenSettings {
+	margin-top: 16px;
+	justify-content: space-between;
+	height: auto;
+	min-height: 58px;
+	font-size: 16px;
+	letter-spacing: normal;
+	background: var(--soft-purple);
+	padding: 12px;
+	flex-wrap: wrap;
+}
+#anomiaOpenSettings small {
+	color: var(--purple);
+}
+#anomiaSettings .check {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+#anomiaSettings input[type="checkbox"] {
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	margin: 0;
+	accent-color: var(--purple);
+}
+#anomiaStart,
+#anomiaReady {
+	margin-top: 16px;
+}
+#anomiaGame {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+}
+#anomiaTurn {
+	font-weight: 900;
+	background: var(--soft-purple);
+	border-radius: 12px;
+	padding: 7px 12px;
+}
+.anomia-card {
+	min-height: 100px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 10px;
+	border: var(--line);
+	border-radius: 16px;
+	background: #fffefa;
+	box-shadow: 0 4px var(--ink);
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+.anomia-card.empty {
+	border-style: dashed;
+	box-shadow: none;
+	color: #77718d;
+}
+.anomia-card.featured {
+	width: min(100%, 300px);
+	min-height: 190px;
+	font-size: 24px;
+}
+.anomia-card.wild {
+	background: var(--soft-yellow);
+}
+.anomia-symbols {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+}
+.anomia-card .avatar {
+	width: 42px;
+	height: 40px;
+	font-size: 16px;
+}
+.anomia-card.featured .avatar {
+	width: 70px;
+	height: 66px;
+	font-size: 26px;
+}
+.anomia-symbol {
+	display: grid;
+	place-items: center;
+	width: 50px;
+	aspect-ratio: 1;
+	background: var(--symbol-color);
+	color: var(--ink);
+}
+.anomia-symbol .avatar {
+	width: 78%;
+	height: 78%;
+	background: transparent !important;
+	border: 0;
+	box-shadow: none;
+	font-size: 15px;
+}
+.anomia-card.featured .anomia-symbol {
+	width: 78px;
+	height: 74px;
+}
+.anomia-card.featured .anomia-symbol .avatar {
+	width: 78%;
+	height: 78%;
+	font-size: 23px;
+}
+.anomia-symbol[data-shape="circle"] {
+	clip-path: circle(50%);
+}
+.anomia-symbol[data-shape="triangle"] {
+	clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+.anomia-symbol[data-shape="square"] {
+	clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+.anomia-symbol[data-shape="diamond"] {
+	clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+.anomia-symbol[data-shape="pentagon"] {
+	clip-path: polygon(50% 0%, 100% 38%, 81% 100%, 19% 100%, 0% 38%);
+}
+.anomia-symbol[data-shape="hexagon"] {
+	clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+.anomia-symbol[data-shape="heptagon"] {
+	clip-path: polygon(50% 0%, 90% 17%, 100% 60%, 75% 100%, 25% 100%, 0% 60%, 10% 17%);
+}
+.anomia-symbol[data-shape="octagon"] {
+	clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+.anomia-symbol[data-shape="star"] {
+	clip-path: polygon(
+		50% 0%,
+		62% 35%,
+		100% 35%,
+		69% 57%,
+		80% 100%,
+		50% 72%,
+		20% 100%,
+		31% 57%,
+		0% 35%,
+		38% 35%
+	);
+}
+.anomia-symbol[data-shape="parallelogram"] {
+	clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
+}
+.anomia-symbol[data-shape="cross"] {
+	clip-path: polygon(
+		35% 0%,
+		65% 0%,
+		65% 35%,
+		100% 35%,
+		100% 65%,
+		65% 65%,
+		65% 100%,
+		35% 100%,
+		35% 65%,
+		0% 65%,
+		1% 35%,
+		35% 35%
+	);
+}
+.anomia-symbol[data-shape="chevron"] {
+	clip-path: polygon(1% 12%, 51% 12%, 99% 50%, 51% 88%, 1% 88%, 49% 50%);
+}
+#anomiaGame > .primary {
+	margin: 0;
+}
+#anomiaDuel {
+	width: 100%;
+	padding: 12px;
+	border: 3px solid #e34f65;
+	border-radius: 16px;
+	background: #fff0f1;
+}
+#anomiaDuel.cascade {
+	box-shadow: 0 0 0 5px rgb(227 79 101 / 24%);
+}
+#anomiaDuel > strong {
+	color: #ae253d;
+}
+#anomiaOutcomes {
+	display: flex;
+	gap: 10px;
+}
+#anomiaOutcomes button {
+	flex: 1;
+	min-height: 44px;
+	border-radius: 12px;
+	background: var(--gold);
+	font-weight: 900;
+}
+#anomiaPlayers {
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+.anomia-player {
+	position: relative;
+	min-width: 0;
+	padding: 9px;
+	border: 2px solid #d5cfea;
+	border-radius: 15px;
+	background: white;
+}
+.anomia-player.dueling {
+	border-color: #e34f65;
+	box-shadow: 0 0 0 3px rgb(227 79 101 / 20%);
+}
+.anomia-player.self {
+	background: var(--soft-purple);
+}
+.anomia-player h4 {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin: 0 0 8px;
+	font-size: 14px;
+	overflow-wrap: anywhere;
+}
+.anomia-player h4 .avatar {
+	width: 32px;
+	height: 30px;
+	font-size: 12px;
+}
+.anomia-player h4 small {
+	margin-left: auto;
+	white-space: nowrap;
+}
+.anomia-player .anomia-card {
+	min-height: 90px;
+	font-size: 14px;
+}
+.anomia-player .anomia-card .avatar {
+	width: 34px;
+	height: 32px;
+	font-size: 12px;
+}
+.anomia-player > .offline {
+	position: absolute;
+	right: 8px;
+	top: 42px;
+	color: #77718d;
+	font-size: 11px;
+}
+#anomiaResults {
+	width: 100%;
+}
+#anomiaResults h2 {
+	margin: 8px 0;
+}
+.anomia-score {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px;
+	border: 1px solid #ded9ee;
+	border-radius: 12px;
+	margin-top: 8px;
+	font-weight: 800;
+}
+.anomia-score.winner {
+	background: var(--soft-yellow);
+}
+.anomia-score strong {
+	margin-left: auto;
+}
+#anomiaTable {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	width: 100vw;
+	height: 100vh;
+	height: 100dvh;
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto;
+	padding: max(4px, env(safe-area-inset-top)) 8px 0;
+	background: #fffefa;
+	color: var(--ink);
+	text-align: center;
+}
+#anomiaTableLeave {
+	position: absolute;
+	top: max(8px, env(safe-area-inset-top));
+	right: max(8px, env(safe-area-inset-right));
+	z-index: 2;
+	width: 36px;
+	height: 36px;
+	border: 2px solid var(--ink);
+	border-radius: 50%;
+	background: #fffefa;
+	font-size: 24px;
+	line-height: 1;
+}
+#anomiaTableCard {
+	position: relative;
+	min-height: 0;
+	border: 8px solid transparent;
+	border-radius: 4px;
+	background: #fffefa;
+	overflow: hidden;
+	isolation: isolate;
+	touch-action: manipulation;
+}
+#anomiaTableCard.clash {
+	border-color: #e34f65;
+}
+#anomiaTableResults {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	overflow-y: auto;
+	padding: max(72px, calc(env(safe-area-inset-top) + 56px)) 18px
+		max(24px, env(safe-area-inset-bottom));
+	background: #fffefa;
+	text-align: center;
+}
+#anomiaTableResults h2 {
+	margin: 0 0 12px;
+	font-size: clamp(34px, 8vw, 56px);
+}
+#anomiaTableWinners {
+	margin: 0 0 20px;
+	font-size: clamp(20px, 5vw, 32px);
+	font-weight: 900;
+}
+#anomiaTableScores {
+	width: min(100%, 560px);
+	margin: 0 auto;
+	text-align: left;
+}
+.anomia-table-face {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+	justify-items: center;
+	align-items: center;
+	padding: 4px 8px;
+	background: #fffefa;
+}
+.anomia-table-face.anomia-deal-in {
+	z-index: 1;
+	animation: anomia-deal-in 420ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.anomia-table-face.anomia-slide-out {
+	z-index: 2;
+	animation: anomia-slide-out 380ms ease-in both;
+}
+.anomia-table-top,
+.anomia-table-bottom {
+	max-width: 100%;
+	font-size: clamp(42px, 12vw, 88px);
+	font-weight: 1000;
+	line-height: 1.12;
+	overflow-wrap: anywhere;
+	text-wrap: balance;
+}
+.anomia-table-top {
+	transform: rotate(180deg);
+}
+.anomia-table-symbol {
+	display: grid;
+	place-items: center;
+	max-width: 100%;
+	overflow: visible;
+}
+.anomia-table-symbol .anomia-card {
+	grid-area: 1 / 1;
+	width: auto;
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	overflow: visible;
+}
+.anomia-table-symbol .anomia-card > strong {
+	display: none;
+}
+.anomia-table-symbol .anomia-symbols {
+	gap: clamp(8px, 2vw, 24px);
+}
+.anomia-table-symbol .anomia-symbol,
+#anomiaTableCard .anomia-table-symbol .anomia-symbol {
+	width: 156px;
+	height: auto;
+	aspect-ratio: 1;
+}
+#anomiaTableCard .anomia-table-symbol .anomia-card.wild .anomia-symbol {
+	width: min(156px, calc((100vw - 48px) / 2));
+}
+#anomiaTableCard .anomia-table-symbol .anomia-symbol .avatar {
+	display: grid;
+	place-items: center;
+	width: 78%;
+	height: 78%;
+	font-size: 46px;
+	line-height: 1;
+	transform: translateY(2%);
+}
+#anomiaTableCard .anomia-table-symbol .anomia-symbol .avatar svg {
+	width: 100%;
+	height: 100%;
+}
+#anomiaTableControls {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 6px;
+	min-height: 80px;
+	padding: 8px 4px max(10px, env(safe-area-inset-bottom));
+	background: #fffefa;
+}
+#anomiaTableScore,
+#anomiaTableRemaining {
+	min-width: 0;
+	font-size: clamp(12px, 3.6vw, 18px);
+	font-weight: 800;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+#anomiaTableScore {
+	text-align: left;
+	overflow: visible;
+}
+#anomiaTableScoreValue {
+	position: relative;
+	display: inline-block;
+}
+#anomiaTableScoreValue.anomia-score-gain::after {
+	position: absolute;
+	left: calc(100% + 6px);
+	bottom: 70%;
+	content: "+1";
+	color: #278a72;
+	font-size: 1.7em;
+	font-weight: 1000;
+	pointer-events: none;
+	animation: anomia-score-gain 720ms ease-out both;
+}
+#anomiaTableRemaining {
+	text-align: center;
+}
+#anomiaTableActions {
+	display: flex;
+	gap: 6px;
+}
+#anomiaTableControls button {
+	width: auto;
+	height: 48px;
+	min-height: 48px;
+	margin: 0;
+	padding: 6px 10px;
+	font-size: clamp(12px, 3.6vw, 18px);
+	font-weight: 900;
+	white-space: nowrap;
+}
+#anomiaTableControls button:disabled {
+	opacity: 0.4;
+	box-shadow: none;
+	filter: grayscale(0.7);
+	transform: none;
+	cursor: not-allowed;
+}
+#anomiaTableWin {
+	background: var(--mint) !important;
+}
+#anomiaTableLose {
+	background: var(--pink) !important;
+}
+#anomiaTableCard .anomia-table-symbol.shake {
+	animation: anomia-shake 340ms ease-in-out 2;
+}
+@keyframes anomia-deal-in {
+	from {
+		opacity: 1;
+		transform: translateY(-110%);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes anomia-slide-out {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 1;
+		transform: translateY(-115%);
+	}
+}
+@keyframes anomia-shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	25% {
+		transform: translateX(-6px);
+	}
+	75% {
+		transform: translateX(6px);
+	}
+}
+@keyframes anomia-score-gain {
+	from {
+		opacity: 1;
+		transform: translateY(5px) scale(0.8);
+	}
+	35% {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+		transform: translateY(-20px) scale(1.05);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	#anomiaTableCard .anomia-table-symbol.shake,
+	#anomiaTableCard .anomia-table-face.anomia-deal-in,
+	#anomiaTableCard .anomia-table-face.anomia-slide-out {
+		animation-duration: 1ms;
+	}
+}
+body:has(#room:not([hidden]) #anomiaTable:not([hidden])) {
+	display: block;
+	min-height: 100dvh;
+	overflow: hidden;
+	background: #fffefa;
+}
+body:has(#room:not([hidden]) #anomiaTable:not([hidden])) main {
+	width: 100%;
+	min-height: 100dvh;
+	padding: 0;
+}
+@media (max-width: 480px) {
+	#anomiaTableControls {
+		gap: 4px;
+	}
+	#anomiaTableControls button {
+		padding: 5px 7px;
+	}
+	#anomiaTableActions {
+		gap: 4px;
+	}
+}
+#anomiaPlayerOrder {
+	display: grid;
+	gap: 8px;
+	justify-items: center;
+	border: 1px solid #d5cfea;
+	border-radius: 12px;
+	padding: 10px;
+	text-align: center;
+}
+#anomiaPlayerOrder small {
+	color: #615b7d;
+}
+#anomiaPlayerOrderList {
+	display: grid;
+	gap: 6px;
+	width: min(100%, 360px);
+	padding-left: 24px;
+	margin: 0;
+}
+#anomiaPlayerOrderList li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 46px;
+	padding: 4px 8px;
+	border: 1px solid #d5cfea;
+	border-radius: 10px;
+	background: white;
+}
+#anomiaPlayerOrderList li span {
+	flex: 1;
+	text-align: left;
+}
+#anomiaPlayerOrderList button.anomia-drag-handle {
+	flex: 0 0 28px;
+	width: 28px;
+	height: 38px;
+	margin: 0;
+	padding: 0;
+	background:
+		radial-gradient(circle at 7px 5px, var(--ink) 1.4px, transparent 1.6px),
+		radial-gradient(circle at 20px 5px, var(--ink) 1.4px, transparent 1.6px),
+		radial-gradient(circle at 7px 16px, var(--ink) 1.4px, transparent 1.6px),
+		radial-gradient(circle at 20px 16px, var(--ink) 1.4px, transparent 1.6px),
+		radial-gradient(circle at 7px 27px, var(--ink) 1.4px, transparent 1.6px),
+		radial-gradient(circle at 20px 27px, var(--ink) 1.4px, transparent 1.6px);
+	background-repeat: no-repeat;
+	cursor: grab;
+	touch-action: none;
+}
+#anomiaPlayerOrderList li.dragging {
+	box-shadow: 0 8px 20px rgb(37 34 68 / 24%);
+	cursor: grabbing;
+}
+#anomiaPlayerOrderList li.anomia-player-order-placeholder {
+	border: 2px dashed #b3a8df;
+	background: #f5f2ff;
+}
+#anomiaPlayerOrderList li.drop-target {
+	outline: 2px solid var(--purple);
 }
 #openGenerator {
 	background: var(--mint);

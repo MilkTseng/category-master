@@ -4,6 +4,7 @@ import { syncSound } from "./sound";
 import { avatars } from "../src/protocol";
 import { avatar } from "./avatar";
 import { renderWheel } from "./wheel";
+import { renderAnomia } from "./anomia";
 import { games } from "../src/games/registry";
 import type { Snapshot, Update } from "../src/protocol";
 import { connect, disconnect, saved, send } from "./connection";
@@ -111,15 +112,17 @@ function closed(retrying: boolean, reason: string) {
 
 function render(room: Snapshot, online: boolean) {
 	const host = room.host === me;
-	el("roomLabel").hidden = !!room.wheel;
+	el("roomLabel").hidden = !!room.wheel || !!room.anomia;
 	el("sound").hidden = !room.wheel;
 	syncSound(online ? room.wheel : undefined, room.now, me);
 	const game = games.find((g) => g.id === room.game);
-	el("number").classList.toggle("game-name", !!room.wheel);
-	el("number").textContent = room.wheel && game ? `💣 ${game.title}` : room.code;
+	el("number").classList.toggle("game-name", !!room.wheel || !!room.anomia);
+	el("number").textContent =
+		(room.wheel || room.anomia) && game ? `${room.wheel ? "💣 " : "🃏 "}${game.title}` : room.code;
 	el("status").textContent = online ? "已連線" : "重連中…";
 	el("status").classList.toggle("offline", !online);
-	const preparing = room.game === "letter-wheel" && !room.wheel;
+	const preparing =
+		(room.game === "letter-wheel" && !room.wheel) || (room.game === "word-turn" && !room.anomia);
 	const others = room.players.slice(1);
 	el("count").textContent =
 		preparing && others.length
@@ -155,26 +158,31 @@ function render(room: Snapshot, online: boolean) {
 	el("lobby").hidden = !!game;
 	el("stage").hidden = !game;
 	const wheel = room.game === "letter-wheel";
-	el("roster").hidden = !!room.wheel;
+	el("roster").hidden = !!room.wheel || !!room.anomia;
 	el("wheel").hidden = !wheel;
-	el("placeholder").hidden = wheel;
-	el("title").hidden = !!room.wheel;
-	el("emblem").hidden = wheel;
+	el("anomia").hidden = room.game !== "word-turn";
+	el("placeholder").hidden = wheel || room.game === "word-turn";
+	el("title").hidden = !!room.wheel || !!room.anomia;
+	el("emblem").hidden = wheel || room.game === "word-turn";
 	renderWheel(room, me, online);
+	renderAnomia(room, me, online);
 
 	if (game) {
 		el("emblem").textContent = game.id === "word-turn" ? "字" : "💣";
 		el("title").textContent = game.title;
-		el("back").hidden = !host || (!!room.wheel && room.wheel.phase !== "finished");
+		el("back").hidden =
+			!host ||
+			(!!room.wheel && room.wheel.phase !== "finished") ||
+			(!!room.anomia && room.anomia.phase !== "finished");
 		el<HTMLButtonElement>("back").disabled = !online;
-		el("waiting").hidden = host || wheel;
+		el("waiting").hidden = host || wheel || game.id === "word-turn";
 	} else {
 		el("guide").textContent = host ? "選擇後，所有玩家會一起進入準備畫面。" : "等待房主選擇遊戲…";
 		el("choices").replaceChildren(
 			...games.map((g) => {
 				const button = document.createElement("button");
 				const icon = document.createElement("span");
-				icon.textContent = g.available ? "💣" : "🔒";
+				icon.textContent = !g.available ? "🔒" : g.id === "letter-wheel" ? "💣" : "🃏";
 				button.append(icon, g.title);
 				button.disabled = !g.available || !host || !online;
 				if (!g.available) {
@@ -190,12 +198,17 @@ function render(room: Snapshot, online: boolean) {
 	}
 }
 el("back").onclick = () => send({ type: "select", game: null });
-el("leave").onclick = () => {
+function leaveRoom() {
+	if (!window.confirm("確定要離開房間嗎？")) {
+		return;
+	}
 	send({ type: "leave" });
 	disconnect();
 	code.value = "";
 	closed(false, "");
-};
+}
+el("leave").onclick = leaveRoom;
+el("anomiaTableLeave").onclick = leaveRoom;
 
 mode(false);
 busy(true);

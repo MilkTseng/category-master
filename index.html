@@ -298,6 +298,110 @@
 								</details>
 							</div>
 						</div>
+						<div id="anomia" hidden>
+							<section id="anomiaSetup">
+								<div id="anomiaHost" hidden>
+									<button class="primary" id="anomiaOpenSettings" aria-haspopup="dialog">
+										遊戲設定 <small id="anomiaConfigSummary"></small>
+									</button>
+									<button class="primary" id="anomiaStart" disabled>開始遊戲</button>
+								</div>
+								<button class="primary" id="anomiaReady" hidden>準備</button>
+								<p id="anomiaInstructions" role="status"></p>
+							</section>
+							<dialog id="anomiaSettingsDialog" aria-labelledby="anomiaSettingsTitle">
+								<div class="dialogHeader">
+									<h2 id="anomiaSettingsTitle">遊戲設定</h2>
+									<button id="anomiaCancelSettings" aria-label="取消變更">×</button>
+								</div>
+								<form id="anomiaSettings">
+									<label>
+										語言<select id="anomiaLanguage">
+											<option value="zh">繁體中文</option>
+											<option value="en">English</option>
+										</select>
+									</label>
+									<label>
+										遊玩模式<select id="anomiaMode">
+											<option value="online">線上玩</option>
+											<option value="table">桌上玩</option>
+										</select>
+									</label>
+									<div id="anomiaFilters"></div>
+									<fieldset id="anomiaPlayerOrder" hidden>
+										<legend>玩家順序</legend>
+										<small>請依現場座位順序排列，第一位先開始。</small>
+										<ol id="anomiaPlayerOrderList"></ol>
+									</fieldset>
+									<small id="anomiaSelection" role="status"></small>
+									<label class="slider">
+										<span
+											>題數 <output id="anomiaQuestionsValue" for="anomiaQuestions"></output
+										></span>
+										<span class="ticks" id="anomiaQuestionsTicks" aria-hidden="true"></span>
+										<input
+											id="anomiaQuestions"
+											type="range"
+											min="25"
+											max="200"
+											step="25"
+											value="100"
+										/>
+									</label>
+									<label class="check">
+										<input id="anomiaWildcards" type="checkbox" />
+										加入變色牌
+									</label>
+									<button class="primary" id="anomiaApplySettings">儲存設定</button>
+								</form>
+							</dialog>
+							<section id="anomiaGame" hidden>
+								<div id="anomiaOnlineView">
+									<p id="anomiaTurn" role="status"></p>
+									<div id="anomiaOwnCard"></div>
+									<button class="primary" id="anomiaDraw">翻牌</button>
+									<div id="anomiaDuel" hidden>
+										<strong>撞圖對決！口頭搶答後，由一方確認勝負。</strong>
+										<div id="anomiaOutcomes"></div>
+									</div>
+									<h3>場上頂牌</h3>
+									<div id="anomiaPlayers"></div>
+									<p id="anomiaDeck"></p>
+									<section id="anomiaResults" hidden>
+										<h2>遊戲結束</h2>
+										<p id="anomiaWinners" role="status"></p>
+										<div id="anomiaScores"></div>
+									</section>
+								</div>
+								<section id="anomiaTable" hidden aria-label="桌上玩牌面">
+									<button
+										id="anomiaTableLeave"
+										type="button"
+										aria-label="離開房間"
+										title="離開房間"
+									>
+										×
+									</button>
+									<div id="anomiaTableCard"></div>
+									<div id="anomiaTableControls">
+										<span id="anomiaTableScore"
+											>目前得分 <span id="anomiaTableScoreValue"></span
+										></span>
+										<span id="anomiaTableRemaining"></span>
+										<div id="anomiaTableActions">
+											<button class="primary" id="anomiaTableDraw">翻牌</button>
+											<button class="primary" id="anomiaTableWin">我贏了</button>
+											<button class="primary" id="anomiaTableLose">我輸了</button>
+										</div>
+									</div>
+									<section id="anomiaTableResults" hidden aria-labelledby="anomiaTableResultsTitle">
+										<h2 id="anomiaTableResultsTitle">遊戲結束</h2>
+										<p id="anomiaTableWinners" role="status"></p>
+										<div id="anomiaTableScores"></div>
+									</section>
+								</section>
+							</section>
+						</div>
 						<p id="placeholder">已進入遊戲準備畫面。<br />正式玩法尚未開放。</p>
 						<button class="primary" id="back">返回大廳</button>
 						<p id="waiting">等待房主返回大廳</p>

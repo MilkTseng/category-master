@@ -10,6 +10,17 @@ import {
 	tick,
 } from "./games/wheel";
 import type { Match } from "./games/wheel";
+import {
+	anomiaTopicCounts,
+	anomiaSnapshot,
+	drawAnomia,
+	isAnomiaCommand,
+	pool as anomiaPool,
+	removeAnomiaSeat,
+	resolveAnomia,
+	startAnomia,
+} from "./games/anomia";
+import type { AnomiaMatch } from "./games/anomia";
 import { DurableObject } from "cloudflare:workers";
 import { games } from "./games/registry";
 import type { Game } from "./games/registry";
@@ -24,7 +35,7 @@ type Member = {
 	connection: string | null;
 	expires: number;
 };
-type State = { match?: Match; members: Array<Member>; game: Game | null };
+type State = { match?: Match; anomia?: AnomiaMatch; members: Array<Member>; game: Game | null };
 type Attachment = { key: string; create: boolean; deadline: number };
 const grace = 5 * 60_000;
 
@@ -78,7 +89,7 @@ function isCommand(input: unknown): input is Command {
 		case "leave":
 			return true;
 		default:
-			return isWheelCommand(input);
+			return isWheelCommand(input) || isAnomiaCommand(input);
 	}
 }
 export class Room extends DurableObject {
@@ -134,7 +145,12 @@ export class Room extends DurableObject {
 			state.members = state.members.filter((m) => m !== player);
 			ws.close(1000, "left");
 		} else if (cmd.type === "ready") {
-			if (state.game !== "letter-wheel" || state.match || player === state.members[0]) {
+			if (
+				(state.game !== "letter-wheel" && state.game !== "word-turn") ||
+				state.match ||
+				state.anomia ||
+				player === state.members[0]
+			) {
 				return send(ws, { type: "error", message: "目前無法變更準備狀態" });
 			}
 			player.ready = cmd.ready;
@@ -142,7 +158,10 @@ export class Room extends DurableObject {
 			if (player !== state.members[0]) {
 				return send(ws, { type: "error", message: "只有房主能切換遊戲" });
 			}
-			if (state.match && state.match.board.phase !== "finished") {
+			if (
+				(state.match && state.match.board.phase !== "finished") ||
+				(state.anomia && state.anomia.board.phase !== "finished")
+			) {
 				return send(ws, { type: "error", message: "遊戲進行中" });
 			}
 			if (cmd.game && !games.some((g) => g.id === cmd.game && g.available)) {
@@ -153,6 +172,7 @@ export class Room extends DurableObject {
 			}
 			state.game = cmd.game;
 			delete state.match;
+			delete state.anomia;
 		} else if (isWheelCommand(cmd) && state.game === "letter-wheel") {
 			const now = Date.now();
 			if (state.match && tick(state.match, now)) {
@@ -182,6 +202,45 @@ export class Room extends DurableObject {
 				}
 			} else if (state.match) {
 				const message = play(state.match.board, cmd, player.id, now, player === state.members[0]);
+				if (message) {
+					return send(ws, { type: "error", message });
+				}
+			}
+		} else if (isAnomiaCommand(cmd) && state.game === "word-turn") {
+			if (cmd.type === "anomiaStart") {
+				if (player !== state.members[0] || state.match || state.anomia) {
+					return send(ws, { type: "error", message: "只有房主能在準備時開始" });
+				}
+				const ids = state.members.filter((m) => m.connection).map((m) => m.id);
+				if (ids.length < 2) {
+					return send(ws, { type: "error", message: "至少需要 2 位在線玩家" });
+				}
+				if (state.members.slice(1).some((m) => !m.connection || !m.ready)) {
+					return send(ws, { type: "error", message: "請等待所有玩家準備" });
+				}
+				if (
+					cmd.playerOrder.length !== ids.length ||
+					!ids.every((id) => cmd.playerOrder.includes(id))
+				) {
+					return send(ws, { type: "error", message: "玩家順序與房間玩家不符" });
+				}
+				if (anomiaPool(cmd).length < cmd.questions) {
+					return send(ws, { type: "error", message: "題庫題數不足，請增加分類或減少題數" });
+				}
+				const match = startAnomia(cmd, cmd.mode === "table" ? cmd.playerOrder : ids);
+				state.anomia = match;
+				for (const member of state.members) {
+					member.ready = false;
+				}
+			} else if (!state.anomia) {
+				return send(ws, { type: "error", message: "遊戲尚未開始" });
+			} else if (cmd.type === "anomiaDraw") {
+				const message = drawAnomia(state.anomia, cmd.turn, player.id);
+				if (message) {
+					return send(ws, { type: "error", message });
+				}
+			} else {
+				const message = resolveAnomia(state.anomia, cmd.turn, cmd.winner, player.id);
 				if (message) {
 					return send(ws, { type: "error", message });
 				}
@@ -316,6 +375,17 @@ export class Room extends DurableObject {
 				tick(state.match, now);
 			}
 		}
+		if (state.anomia) {
+			const currentIds = new Set(players.map((p) => p.id));
+			for (const id of state.anomia.board.players) {
+				if (!currentIds.has(id)) {
+					removeAnomiaSeat(state.anomia, id);
+				}
+			}
+			if (state.anomia.board.players.length < 2) {
+				delete state.anomia;
+			}
+		}
 		if (players.length) {
 			this.ctx.storage.kv.put("room", state);
 			const room = {
@@ -324,7 +394,11 @@ export class Room extends DurableObject {
 				players,
 				game: state.game,
 				...(state.game === "letter-wheel" && !state.match ? { topicCounts } : null),
+				...(state.game === "word-turn" && !state.anomia ? { anomiaTopicCounts } : null),
 				...(state.match ? { wheel: state.match.board, now } : null),
+				...(state.game === "word-turn" && state.anomia
+					? { anomia: anomiaSnapshot(state.anomia) }
+					: null),
 			};
 			for (const ws of this.ctx.getWebSockets()) {
 				if (state.members.some((m) => m.connection === attachment(ws).key)) {
