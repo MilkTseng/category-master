@@ -116,7 +116,38 @@
 						</button>
 					</form>
 				</div>
-				<p class="hint" id="hint">建立房間後，分享代碼邀請朋友加入</p>
+				<p class="hint" id="hint" hidden>向房主取得 4 位數的房間代碼</p>
+				<button id="openGenerator" class="primary">
+					<span aria-hidden="true">∞</span>無限生成
+				</button>
+			</section>
+			<section id="generator" hidden>
+				<header>
+					<b
+						><svg aria-hidden="true"><use href="#crown" /></svg>無限生成</b
+					><button id="closeGenerator">返回首頁</button>
+				</header>
+				<div class="panel">
+					<div id="topicCard" aria-live="polite" aria-atomic="true">
+						<strong id="topicZh">準備抽題</strong>
+						<span id="topicEn" lang="en"></span>
+					</div>
+					<button class="primary" id="drawTopic">
+						抽一題 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+					</button>
+					<button class="primary" id="drawRange" aria-haspopup="dialog">
+						抽題範圍 <small id="rangeSummary"></small>
+					</button>
+					<dialog id="rangeDialog" aria-labelledby="rangeTitle">
+						<div class="dialogHeader">
+							<h2 id="rangeTitle">抽題範圍</h2>
+							<button id="cancelRange" aria-label="取消變更">×</button>
+						</div>
+						<div id="drawFilters"></div>
+						<p id="drawCount" aria-live="polite"></p>
+						<button class="primary" id="applyRange">套用</button>
+					</dialog>
+				</div>
 			</section>
 			<section id="room" hidden>
 				<header>

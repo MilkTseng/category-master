@@ -1,5 +1,6 @@
+import { createTopicFilters } from "./topicFilters";
 import { avatar as makeAvatar } from "./avatar";
-import { revealMs, rows, categories, breadths } from "../src/protocol";
+import { revealMs, rows } from "../src/protocol";
 import type { Snapshot, Answer, Wheel } from "../src/protocol";
 import { send } from "./connection";
 
@@ -37,23 +38,7 @@ for (const key of ["seconds", "rounds"]) {
 }
 
 const language = get<HTMLSelectElement>("language");
-const topicFilters = categories.flatMap((category) => {
-	const group = document.createElement("fieldset");
-	const legend = document.createElement("legend");
-	legend.textContent = category;
-	group.append(legend);
-	get("filters").append(group);
-	return breadths.map((breadth) => {
-		const label = document.createElement("label");
-		const box = document.createElement("input");
-		box.type = "checkbox";
-		box.value = category + breadth;
-		box.checked = category === "一般主題" && (breadth === "廣泛" || breadth === "中等");
-		label.append(box, breadth);
-		group.append(label);
-		return { label, box, breadth };
-	});
-});
+const topicFilters = createTopicFilters(get("filters"));
 function selectedFilters() {
 	return topicFilters.filter(({ box }) => box.checked && !box.disabled).map(({ box }) => box.value);
 }

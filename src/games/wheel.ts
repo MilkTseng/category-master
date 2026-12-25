@@ -1,3 +1,4 @@
+import { topicGameIds } from "./registry";
 import topics from "../topics.json";
 import { alphabets, filters, countdownMs, revealMs } from "../protocol";
 import type { Wheel, WheelCommand, Settings } from "../protocol";
@@ -50,7 +51,7 @@ export function pool(s: Pick<Settings, "language" | "filters">) {
 			topics
 				.filter(
 					(t) =>
-						t.games.includes("傳炸彈") &&
+						t.games.includes(topicGameIds["letter-wheel"]) &&
 						s.filters.includes(t.category + (t.breadth?.replace(/^[123]\s*/, "") || "未分類")) &&
 						(s.language === "zh" || t.language === "中英皆可"),
 				)

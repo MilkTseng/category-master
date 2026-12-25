@@ -1,3 +1,11 @@
+export const topicGameIds = {
+	"letter-wheel": 1,
+	"quick-answer": 2,
+	"word-turn": 3,
+	"anti-draft": 4,
+	"hints-tints": 5,
+} as const satisfies Record<Game, number>;
+
 export const games = [
 	{ id: "letter-wheel", title: "傳炸彈", available: true },
 	{ id: "word-turn", title: "卡詞對決", available: false },

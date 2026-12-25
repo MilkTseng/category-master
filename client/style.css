@@ -256,6 +256,7 @@ header svg {
 	height: 35px;
 	transform: rotate(-10deg);
 }
+#closeGenerator,
 #leave {
 	font-size: 14px;
 	padding: 8px 12px;
@@ -356,7 +357,7 @@ li small {
 }
 #choices {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 12px;
 	margin-top: 16px;
 	container-type: inline-size;
@@ -364,11 +365,12 @@ li small {
 #choices button {
 	margin: 0;
 	height: auto;
-	aspect-ratio: 1;
+	padding: 9px 4px;
 	flex-direction: column;
-	gap: 4px;
+	gap: 3px;
 	background: var(--tile);
-	font-size: clamp(14px, 5cqw, 18px);
+	font-size: clamp(16px, 6.8cqw, 23px);
+	line-height: 1.2;
 	letter-spacing: 0;
 }
 #choices button:nth-child(4n + 1) {
@@ -384,7 +386,7 @@ li small {
 	--tile: var(--lilac);
 }
 #choices span {
-	font-size: clamp(29px, 11cqw, 44px);
+	font-size: 1.15em;
 	line-height: 1.1;
 }
 #choices button:disabled {
@@ -392,21 +394,16 @@ li small {
 }
 #choices button.locked {
 	background: color-mix(in srgb, var(--tile) 52%, white);
-	border: 2px dashed color-mix(in srgb, var(--tile) 50%, var(--ink));
+	border: 2px solid color-mix(in srgb, var(--tile) 50%, var(--ink));
 	color: #564f70;
 	gap: 2px;
 }
 #choices button.locked span {
 	filter: grayscale(1);
-	font-size: clamp(17px, 6cqw, 24px);
+	font-size: 0.85em;
 }
 #choices button.locked small {
 	font-size: 12px;
-}
-@media (max-width: 355px) {
-	#choices {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
 }
 #emblem {
 	font-size: 22px;
@@ -1148,18 +1145,21 @@ legend {
 #selection {
 	grid-column: 1/-1;
 }
-#filters {
+#filters,
+#drawFilters {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	align-items: start;
 	gap: 12px;
 }
-#filters fieldset {
+#filters fieldset,
+#drawFilters fieldset {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 6px;
 }
-#settings #filters label {
+#settings #filters label,
+#drawFilters label {
 	display: flex;
 	align-items: center;
 	gap: 4px;
@@ -1169,7 +1169,8 @@ legend {
 	font-size: 14px;
 	cursor: pointer;
 }
-#filters input {
+#filters input,
+#drawFilters input {
 	width: 15px;
 	height: 15px;
 	margin: 0;
@@ -1177,7 +1178,8 @@ legend {
 	accent-color: var(--purple);
 	cursor: pointer;
 }
-#filters label:has(:checked:not(:disabled)) {
+#filters label:has(:checked:not(:disabled)),
+#drawFilters label:has(:checked:not(:disabled)) {
 	color: #5034ce;
 	background: var(--soft-purple);
 	border-color: var(--lilac);
@@ -1265,6 +1267,7 @@ body:has(#room:not([hidden]) #intro:not([hidden])) {
 #start {
 	margin-top: 14px;
 }
+#rangeDialog,
 #settingsDialog {
 	width: min(420px, calc(100% - 24px));
 	max-height: 90svh;
@@ -1276,10 +1279,11 @@ body:has(#room:not([hidden]) #intro:not([hidden])) {
 	box-shadow: 0 6px var(--ink);
 	padding: 18px;
 }
+#rangeDialog::backdrop,
 #settingsDialog::backdrop {
 	background: rgb(24 19 53 / 65%);
 }
-body:has(#settingsDialog[open]) {
+body:has(dialog[open]) {
 	overflow: hidden;
 }
 .dialogHeader {
@@ -1290,6 +1294,7 @@ body:has(#settingsDialog[open]) {
 #stage #settingsTitle {
 	font-size: 22px;
 }
+#cancelRange,
 #cancelSettings {
 	font-size: 25px;
 	border-radius: 50%;
@@ -1318,4 +1323,78 @@ body:has(#settingsDialog[open]) {
 }
 #sound[aria-pressed="false"] {
 	color: var(--ink);
+}
+#openGenerator {
+	background: var(--mint);
+	margin-top: 4px;
+}
+#hint[hidden] + #openGenerator {
+	margin-top: 18px;
+}
+#openGenerator span {
+	font-size: 32px;
+}
+#topicCard {
+	background: var(--soft-yellow);
+	border: var(--line);
+	border-radius: 18px;
+	min-height: 180px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 20px 12px;
+	text-align: center;
+	overflow-wrap: anywhere;
+	text-wrap: balance;
+}
+#topicZh {
+	font-size: clamp(34px, 10vw, 52px);
+	line-height: 1.2;
+	font-weight: 900;
+}
+#topicEn {
+	font-size: clamp(16px, 4.6vw, 21px);
+	line-height: 1.3;
+	font-weight: 600;
+}
+#topicEn:empty {
+	display: none;
+}
+#drawTopic {
+	margin-top: 16px;
+	background: var(--mint);
+}
+#drawTopic:disabled {
+	opacity: 0.5;
+}
+#drawRange {
+	margin-top: 12px;
+	background: var(--lilac);
+	height: 48px;
+}
+#rangeSummary {
+	font-size: 14px;
+	letter-spacing: 0;
+}
+#rangeTitle {
+	margin: 0;
+	font-size: 22px;
+}
+#drawFilters {
+	margin-top: 16px;
+}
+#drawCount {
+	color: var(--purple);
+	text-align: center;
+	margin: 14px 0 0;
+	font-weight: 700;
+}
+#applyRange {
+	margin-top: 12px;
+}
+#applyRange:disabled {
+	opacity: 0.5;
+	box-shadow: none;
 }

@@ -1,3 +1,5 @@
+import topics from "../src/topics.json";
+import { createTopicFilters } from "./topicFilters";
 import { syncSound } from "./sound";
 import { avatars } from "../src/protocol";
 import { avatar } from "./avatar";
@@ -27,14 +29,13 @@ function mode(join: boolean) {
 	el("codeField").hidden = !join;
 	code.required = join;
 	code.disabled = !join;
-	el("hint").textContent = join
-		? "向房主取得 4 位數的房間代碼"
-		: "建立房間後，分享代碼邀請朋友加入";
+	el("hint").hidden = !join;
 	el("notice").textContent = "";
 	busy(false);
 }
 function busy(value: boolean) {
 	submit.disabled = value;
+	el<HTMLButtonElement>("openGenerator").disabled = value;
 	el<HTMLButtonElement>("create").disabled = value;
 	el<HTMLButtonElement>("join").disabled = value;
 	el("action").textContent = value ? "連線中…" : joining ? "加入房間" : "建立房間";
@@ -113,8 +114,9 @@ function render(room: Snapshot, online: boolean) {
 	el("roomLabel").hidden = !!room.wheel;
 	el("sound").hidden = !room.wheel;
 	syncSound(online ? room.wheel : undefined, room.now, me);
+	const game = games.find((g) => g.id === room.game);
 	el("number").classList.toggle("game-name", !!room.wheel);
-	el("number").textContent = room.wheel ? "💣 傳炸彈" : room.code;
+	el("number").textContent = room.wheel && game ? `💣 ${game.title}` : room.code;
 	el("status").textContent = online ? "已連線" : "重連中…";
 	el("status").classList.toggle("offline", !online);
 	const preparing = room.game === "letter-wheel" && !room.wheel;
@@ -150,7 +152,6 @@ function render(room: Snapshot, online: boolean) {
 			return li;
 		}),
 	);
-	const game = games.find((g) => g.id === room.game);
 	el("lobby").hidden = !!game;
 	el("stage").hidden = !game;
 	const wheel = room.game === "letter-wheel";
@@ -204,3 +205,65 @@ if (session) {
 } else {
 	busy(false);
 }
+
+const draw = el<HTMLButtonElement>("drawTopic");
+const drawTopics = topics.map(({ zh, en, category, breadth }) => ({
+	zh,
+	en: en ?? "",
+	range: category + (breadth?.replace(/^[123]\s*/, "") || "未分類"),
+}));
+const ranges = createTopicFilters(el("drawFilters"));
+const rangeDialog = el<HTMLDialogElement>("rangeDialog");
+const applyRange = el<HTMLButtonElement>("applyRange");
+let pool = drawTopics;
+let deck: typeof drawTopics = [];
+let lastTopic: (typeof drawTopics)[number] | undefined;
+function selectedPool() {
+	const selected = new Set(ranges.filter(({ box }) => box.checked).map(({ box }) => box.value));
+	return drawTopics.filter((t) => selected.has(t.range));
+}
+function previewRange() {
+	const count = selectedPool().length;
+	applyRange.disabled = !count;
+	el("drawCount").textContent = count ? `共 ${count} 題` : "請至少選一個範圍";
+}
+for (const { box, label } of ranges) {
+	label.hidden = !drawTopics.some((t) => t.range === box.value);
+	box.onchange = previewRange;
+}
+el("rangeSummary").textContent = `共 ${pool.length} 題`;
+el("drawRange").onclick = () => {
+	for (const { box } of ranges) box.checked = pool.some((t) => t.range === box.value);
+	previewRange();
+	rangeDialog.showModal();
+};
+el("cancelRange").onclick = () => rangeDialog.close();
+applyRange.onclick = () => {
+	const next = selectedPool();
+	if (next.length !== pool.length || next.some((topic, i) => topic !== pool[i])) {
+		pool = next;
+		deck = [];
+		el("rangeSummary").textContent = `共 ${pool.length} 題`;
+	}
+	rangeDialog.close();
+};
+draw.onclick = () => {
+	if (!deck.length) {
+		deck = [...pool];
+		const previous = lastTopic && deck.indexOf(lastTopic);
+		if (previous !== undefined && previous >= 0) deck.push(...deck.splice(previous, 1));
+	}
+	const limit = deck.length > 1 && deck.at(-1) === lastTopic ? deck.length - 1 : deck.length;
+	const [topic] = deck.splice(Math.floor(Math.random() * limit), 1);
+	lastTopic = topic;
+	el("topicZh").textContent = topic.zh;
+	el("topicEn").textContent = topic.en;
+};
+function showGenerator(open: boolean) {
+	el("home").hidden = open;
+	el("generator").hidden = !open;
+	(open ? draw : el("openGenerator")).focus({ preventScroll: true });
+	window.scrollTo(0, 0);
+}
+el("openGenerator").onclick = () => showGenerator(true);
+el("closeGenerator").onclick = () => showGenerator(false);
