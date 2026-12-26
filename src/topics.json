@@ -1,6 +1,7 @@
 [
 	{
 		"zh": "動物",
+		"cn": "动物",
 		"en": "animals",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -9,6 +10,7 @@
 	},
 	{
 		"zh": "路名",
+		"cn": "路名",
 		"en": "streets",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -17,6 +19,7 @@
 	},
 	{
 		"zh": "電影",
+		"cn": "电影",
 		"en": "movies",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -25,6 +28,7 @@
 	},
 	{
 		"zh": "語言",
+		"cn": "语言",
 		"en": "languages",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -33,6 +37,7 @@
 	},
 	{
 		"zh": "職業",
+		"cn": "职业",
 		"en": "occupations",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -41,6 +46,7 @@
 	},
 	{
 		"zh": "國家",
+		"cn": "国家",
 		"en": "countries",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -49,6 +55,7 @@
 	},
 	{
 		"zh": "名人",
+		"cn": "名人",
 		"en": "celebrities",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -57,6 +64,7 @@
 	},
 	{
 		"zh": "虛擬角色",
+		"cn": "虚拟角色",
 		"en": "fictional characters",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -65,6 +73,7 @@
 	},
 	{
 		"zh": "網站",
+		"cn": "网站",
 		"en": "websites",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -73,6 +82,7 @@
 	},
 	{
 		"zh": "大學",
+		"cn": "大学",
 		"en": "universities",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -81,6 +91,7 @@
 	},
 	{
 		"zh": "成語",
+		"cn": "成语",
 		"en": "idioms",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -89,6 +100,7 @@
 	},
 	{
 		"zh": "諺語",
+		"cn": "谚语",
 		"en": "sayings",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -97,6 +109,7 @@
 	},
 	{
 		"zh": "電視節目",
+		"cn": "电视节目",
 		"en": "TV shows",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -105,6 +118,7 @@
 	},
 	{
 		"zh": "餐廳",
+		"cn": "餐厅",
 		"en": "restaurants",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -113,6 +127,7 @@
 	},
 	{
 		"zh": "車站",
+		"cn": "车站",
 		"en": "stations",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -121,6 +136,7 @@
 	},
 	{
 		"zh": "食物",
+		"cn": "食物",
 		"en": "foods",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -129,6 +145,7 @@
 	},
 	{
 		"zh": "運動",
+		"cn": "运动",
 		"en": "sports",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -137,6 +154,7 @@
 	},
 	{
 		"zh": "遊戲",
+		"cn": "游戏",
 		"en": "games",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -145,6 +163,7 @@
 	},
 	{
 		"zh": "場所",
+		"cn": "场所",
 		"en": "places",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -153,6 +172,7 @@
 	},
 	{
 		"zh": "品牌",
+		"cn": "品牌",
 		"en": "brands",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -161,6 +181,7 @@
 	},
 	{
 		"zh": "公司",
+		"cn": "公司",
 		"en": "companies",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -169,6 +190,7 @@
 	},
 	{
 		"zh": "姓氏",
+		"cn": "姓氏",
 		"en": "last names",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -177,6 +199,7 @@
 	},
 	{
 		"zh": "知名地標",
+		"cn": "知名地标",
 		"en": "famous landmarks",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -185,6 +208,7 @@
 	},
 	{
 		"zh": "書名",
+		"cn": "书名",
 		"en": "books",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -193,6 +217,7 @@
 	},
 	{
 		"zh": "運動員",
+		"cn": "运动员",
 		"en": "athletes",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -201,6 +226,7 @@
 	},
 	{
 		"zh": "電子遊戲",
+		"cn": "电子游戏",
 		"en": "video games",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -209,6 +235,7 @@
 	},
 	{
 		"zh": "歌手",
+		"cn": "歌手",
 		"en": "singers",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -217,6 +244,7 @@
 	},
 	{
 		"zh": "流行歌",
+		"cn": "流行歌",
 		"en": "pop songs",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -225,6 +253,7 @@
 	},
 	{
 		"zh": "植物",
+		"cn": "植物",
 		"en": "plants",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -233,6 +262,7 @@
 	},
 	{
 		"zh": "藝術家",
+		"cn": "艺术家",
 		"en": "artists",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -241,6 +271,7 @@
 	},
 	{
 		"zh": "影集/連續劇",
+		"cn": "电视剧/剧集",
 		"en": "TV series",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -249,6 +280,7 @@
 	},
 	{
 		"zh": "衣物",
+		"cn": "衣物",
 		"en": "clothes",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -257,6 +289,7 @@
 	},
 	{
 		"zh": "哺乳類",
+		"cn": "哺乳类",
 		"en": "mammals",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -265,6 +298,7 @@
 	},
 	{
 		"zh": "網紅",
+		"cn": "网红",
 		"en": "online celebrities",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -273,6 +307,7 @@
 	},
 	{
 		"zh": "城市",
+		"cn": "城市",
 		"en": "cities",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -281,6 +316,7 @@
 	},
 	{
 		"zh": "男演員",
+		"cn": "男演员",
 		"en": "male actors",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -289,6 +325,7 @@
 	},
 	{
 		"zh": "女演員",
+		"cn": "女演员",
 		"en": "female actors",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -297,6 +334,7 @@
 	},
 	{
 		"zh": "應用程式",
+		"cn": "应用程序",
 		"en": "apps",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -305,6 +343,7 @@
 	},
 	{
 		"zh": "日常用品",
+		"cn": "日常用品",
 		"en": "everyday items",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -313,6 +352,7 @@
 	},
 	{
 		"zh": "交通工具",
+		"cn": "交通工具",
 		"en": "vehicles",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -321,6 +361,7 @@
 	},
 	{
 		"zh": "飲料",
+		"cn": "饮料",
 		"en": "beverages",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -329,6 +370,7 @@
 	},
 	{
 		"zh": "工具",
+		"cn": "工具",
 		"en": "tools",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -337,6 +379,7 @@
 	},
 	{
 		"zh": "蔬菜",
+		"cn": "蔬菜",
 		"en": "vegetables",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -345,6 +388,7 @@
 	},
 	{
 		"zh": "水果",
+		"cn": "水果",
 		"en": "fruits",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -353,6 +397,7 @@
 	},
 	{
 		"zh": "嗜好",
+		"cn": "嗜好",
 		"en": "hobbies",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -361,6 +406,7 @@
 	},
 	{
 		"zh": "才藝",
+		"cn": "才艺",
 		"en": "talents",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -369,6 +415,7 @@
 	},
 	{
 		"zh": "家事",
+		"cn": "家务",
 		"en": "household chores",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -377,6 +424,7 @@
 	},
 	{
 		"zh": "動作",
+		"cn": "动作",
 		"en": "body movements",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -385,6 +433,7 @@
 	},
 	{
 		"zh": "個性特質",
+		"cn": "个性特质",
 		"en": "personality traits",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -393,6 +442,7 @@
 	},
 	{
 		"zh": "節慶活動",
+		"cn": "节庆活动",
 		"en": "festival activities",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -401,6 +451,7 @@
 	},
 	{
 		"zh": "動詞",
+		"cn": "动词",
 		"en": "verbs",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -409,6 +460,7 @@
 	},
 	{
 		"zh": "形容詞",
+		"cn": "形容词",
 		"en": "adjectives",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -417,6 +469,7 @@
 	},
 	{
 		"zh": "網路流行語",
+		"cn": "网络流行语",
 		"en": "internet slang",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -425,6 +478,7 @@
 	},
 	{
 		"zh": "商店種類",
+		"cn": "商店种类",
 		"en": "types of shops",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -433,6 +487,7 @@
 	},
 	{
 		"zh": "歷史事件",
+		"cn": "历史事件",
 		"en": "historical events",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -441,6 +496,7 @@
 	},
 	{
 		"zh": "習俗",
+		"cn": "习俗",
 		"en": "customs",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -449,6 +505,7 @@
 	},
 	{
 		"zh": "漫畫",
+		"cn": "漫画",
 		"en": "comics",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -457,6 +514,7 @@
 	},
 	{
 		"zh": "卡通人物",
+		"cn": "卡通人物",
 		"en": "cartoon characters",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -465,6 +523,7 @@
 	},
 	{
 		"zh": "首都",
+		"cn": "首都",
 		"en": "capitals",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -473,6 +532,7 @@
 	},
 	{
 		"zh": "台灣地名",
+		"cn": "台湾地名",
 		"en": null,
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -481,6 +541,7 @@
 	},
 	{
 		"zh": "大學科系",
+		"cn": "大学专业",
 		"en": "university majors",
 		"category": "一般主題",
 		"breadth": "1廣泛",
@@ -489,6 +550,7 @@
 	},
 	{
 		"zh": "狀聲詞",
+		"cn": "拟声词",
 		"en": "onomatopoeic words",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -497,6 +559,7 @@
 	},
 	{
 		"zh": "自然景點",
+		"cn": "自然景点",
 		"en": "natural attractions",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -505,6 +568,7 @@
 	},
 	{
 		"zh": "發明",
+		"cn": "发明",
 		"en": "inventions",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -513,6 +577,7 @@
 	},
 	{
 		"zh": "身體疾病",
+		"cn": "身体疾病",
 		"en": "physical illnesses",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -521,6 +586,7 @@
 	},
 	{
 		"zh": "貨幣",
+		"cn": "货币",
 		"en": "currencies",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -529,6 +595,7 @@
 	},
 	{
 		"zh": "樹",
+		"cn": "树",
 		"en": "trees",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -537,6 +604,7 @@
 	},
 	{
 		"zh": "山",
+		"cn": "山",
 		"en": "mountains",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -545,6 +613,7 @@
 	},
 	{
 		"zh": "花",
+		"cn": "花",
 		"en": "flowers",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -553,6 +622,7 @@
 	},
 	{
 		"zh": "電子產品",
+		"cn": "电子产品",
 		"en": "electronic devices",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -561,6 +631,7 @@
 	},
 	{
 		"zh": "昆蟲",
+		"cn": "昆虫",
 		"en": "insects",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -569,6 +640,7 @@
 	},
 	{
 		"zh": "魚類",
+		"cn": "鱼类",
 		"en": "fishes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -577,6 +649,7 @@
 	},
 	{
 		"zh": "武器",
+		"cn": "武器",
 		"en": "weapons",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -585,6 +658,7 @@
 	},
 	{
 		"zh": "科學名詞",
+		"cn": "科学名词",
 		"en": "scientific terms",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -593,6 +667,7 @@
 	},
 	{
 		"zh": "動漫",
+		"cn": "动漫",
 		"en": "animes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -601,6 +676,7 @@
 	},
 	{
 		"zh": "河川",
+		"cn": "河川",
 		"en": "rivers",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -609,6 +685,7 @@
 	},
 	{
 		"zh": "反派角色",
+		"cn": "反派角色",
 		"en": "villains",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -617,6 +694,7 @@
 	},
 	{
 		"zh": "零食品牌",
+		"cn": "零食品牌",
 		"en": "snack brands",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -625,6 +703,7 @@
 	},
 	{
 		"zh": "湖泊",
+		"cn": "湖泊",
 		"en": "lakes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -633,6 +712,7 @@
 	},
 	{
 		"zh": "歷史人物",
+		"cn": "历史人物",
 		"en": "historical figures",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -641,6 +721,7 @@
 	},
 	{
 		"zh": "航空公司",
+		"cn": "航空公司",
 		"en": "airlines",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -649,6 +730,7 @@
 	},
 	{
 		"zh": "喜劇演員",
+		"cn": "喜剧演员",
 		"en": "comedians",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -657,6 +739,7 @@
 	},
 	{
 		"zh": "無脊椎動物",
+		"cn": "无脊椎动物",
 		"en": "invertebrates",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -665,6 +748,7 @@
 	},
 	{
 		"zh": "科學家",
+		"cn": "科学家",
 		"en": "scientists",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -673,6 +757,7 @@
 	},
 	{
 		"zh": "奧運選手",
+		"cn": "奥运选手",
 		"en": "Olympic athletes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -681,6 +766,7 @@
 	},
 	{
 		"zh": "企業家",
+		"cn": "企业家",
 		"en": "entrepreneurs",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -689,6 +775,7 @@
 	},
 	{
 		"zh": "雜誌",
+		"cn": "杂志",
 		"en": "magazines",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -697,6 +784,7 @@
 	},
 	{
 		"zh": "知名樂團",
+		"cn": "知名乐团",
 		"en": "famous bands",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -705,6 +793,7 @@
 	},
 	{
 		"zh": "報紙",
+		"cn": "报纸",
 		"en": "newspapers",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -713,6 +802,7 @@
 	},
 	{
 		"zh": "神明",
+		"cn": "神明",
 		"en": "deities",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -721,6 +811,7 @@
 	},
 	{
 		"zh": "足球選手",
+		"cn": "足球选手",
 		"en": "football players",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -729,6 +820,7 @@
 	},
 	{
 		"zh": "節目主持人",
+		"cn": "节目主持人",
 		"en": "show hosts",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -737,6 +829,7 @@
 	},
 	{
 		"zh": "鳥類",
+		"cn": "鸟类",
 		"en": "birds",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -745,6 +838,7 @@
 	},
 	{
 		"zh": "服飾品牌",
+		"cn": "服饰品牌",
 		"en": "clothing brands",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -753,6 +847,7 @@
 	},
 	{
 		"zh": "音樂家",
+		"cn": "音乐家",
 		"en": "musicians",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -761,6 +856,7 @@
 	},
 	{
 		"zh": "化學元素",
+		"cn": "化学元素",
 		"en": "elements",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -769,6 +865,7 @@
 	},
 	{
 		"zh": "詩人",
+		"cn": "诗人",
 		"en": "poets",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -777,6 +874,7 @@
 	},
 	{
 		"zh": "汽車品牌",
+		"cn": "汽车品牌",
 		"en": "car brands",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -785,6 +883,7 @@
 	},
 	{
 		"zh": "作家",
+		"cn": "作家",
 		"en": "authors",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -793,6 +892,7 @@
 	},
 	{
 		"zh": "本土品牌",
+		"cn": "本土品牌",
 		"en": "local brands",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -801,6 +901,7 @@
 	},
 	{
 		"zh": "博物館",
+		"cn": "博物馆",
 		"en": "museums",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -809,6 +910,7 @@
 	},
 	{
 		"zh": "島嶼",
+		"cn": "岛屿",
 		"en": "islands",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -817,6 +919,7 @@
 	},
 	{
 		"zh": "海灘",
+		"cn": "海滩",
 		"en": "beaches",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -825,6 +928,7 @@
 	},
 	{
 		"zh": "畫家",
+		"cn": "画家",
 		"en": "painters",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -833,6 +937,7 @@
 	},
 	{
 		"zh": "藥物",
+		"cn": "药物",
 		"en": "medicines",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -841,6 +946,7 @@
 	},
 	{
 		"zh": "電影導演",
+		"cn": "电影导演",
 		"en": "movie directors",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -849,6 +955,7 @@
 	},
 	{
 		"zh": "橋樑名",
+		"cn": "桥梁名",
 		"en": "bridge names",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -857,6 +964,7 @@
 	},
 	{
 		"zh": "政治人物",
+		"cn": "政治人物",
 		"en": "politicians",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -865,6 +973,7 @@
 	},
 	{
 		"zh": "作曲家",
+		"cn": "作曲家",
 		"en": "composers",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -873,6 +982,7 @@
 	},
 	{
 		"zh": "國家公園",
+		"cn": "国家公园",
 		"en": "national parks",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -881,6 +991,7 @@
 	},
 	{
 		"zh": "球類",
+		"cn": "球类",
 		"en": "balls",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -889,6 +1000,7 @@
 	},
 	{
 		"zh": "冷凍食品",
+		"cn": "冷冻食品",
 		"en": "frozen foods",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -897,6 +1009,7 @@
 	},
 	{
 		"zh": "體育用語",
+		"cn": "体育用语",
 		"en": "sports terms",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -905,6 +1018,7 @@
 	},
 	{
 		"zh": "水族館動物",
+		"cn": "水族馆动物",
 		"en": "aquarium animals",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -913,6 +1027,7 @@
 	},
 	{
 		"zh": "速食店",
+		"cn": "快餐店",
 		"en": "fast food restaurants",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -921,6 +1036,7 @@
 	},
 	{
 		"zh": "桌遊",
+		"cn": "桌游",
 		"en": "board games",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -929,6 +1045,7 @@
 	},
 	{
 		"zh": "節日",
+		"cn": "节日",
 		"en": "holidays",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -937,6 +1054,7 @@
 	},
 	{
 		"zh": "百貨公司",
+		"cn": "百货公司",
 		"en": "department stores",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -945,6 +1063,7 @@
 	},
 	{
 		"zh": "海鮮",
+		"cn": "海鲜",
 		"en": "seafoods",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -953,6 +1072,7 @@
 	},
 	{
 		"zh": "超能力",
+		"cn": "超能力",
 		"en": "superpowers",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -961,6 +1081,7 @@
 	},
 	{
 		"zh": "清潔用品",
+		"cn": "清洁用品",
 		"en": "cleaning products",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -969,6 +1090,7 @@
 	},
 	{
 		"zh": "冰淇淋口味",
+		"cn": "冰淇淋口味",
 		"en": "ice cream flavors",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -977,6 +1099,7 @@
 	},
 	{
 		"zh": "迪士尼電影",
+		"cn": "迪士尼电影",
 		"en": "Disney movies",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -985,6 +1108,7 @@
 	},
 	{
 		"zh": "麵包",
+		"cn": "面包",
 		"en": "bread",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -993,6 +1117,7 @@
 	},
 	{
 		"zh": "童話故事",
+		"cn": "童话故事",
 		"en": "fairy tales",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1001,6 +1126,7 @@
 	},
 	{
 		"zh": "交響樂團的樂器",
+		"cn": "交响乐团的乐器",
 		"en": "orchestral instruments",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1009,6 +1135,7 @@
 	},
 	{
 		"zh": "垃圾食物",
+		"cn": "垃圾食物",
 		"en": "junk foods",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1017,6 +1144,7 @@
 	},
 	{
 		"zh": "動物園的動物",
+		"cn": "动物园的动物",
 		"en": "zoo animals",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1025,6 +1153,7 @@
 	},
 	{
 		"zh": "學科",
+		"cn": "学科",
 		"en": "academic subjects",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1033,6 +1162,7 @@
 	},
 	{
 		"zh": "歐洲國家",
+		"cn": "欧洲国家",
 		"en": "European countries",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1041,6 +1171,7 @@
 	},
 	{
 		"zh": "亞洲國家",
+		"cn": "亚洲国家",
 		"en": "Asian countries",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1049,6 +1180,7 @@
 	},
 	{
 		"zh": "非洲國家",
+		"cn": "非洲国家",
 		"en": "African countries",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1057,6 +1189,7 @@
 	},
 	{
 		"zh": "身體部位",
+		"cn": "身体部位",
 		"en": "body parts",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1065,6 +1198,7 @@
 	},
 	{
 		"zh": "音樂劇",
+		"cn": "音乐剧",
 		"en": "musicals",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1073,6 +1207,7 @@
 	},
 	{
 		"zh": "天災",
+		"cn": "天灾",
 		"en": "natural disasters",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1081,6 +1216,7 @@
 	},
 	{
 		"zh": "壞習慣",
+		"cn": "坏习惯",
 		"en": "bad habits",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1089,6 +1225,7 @@
 	},
 	{
 		"zh": "連鎖店",
+		"cn": "连锁店",
 		"en": "chain stores",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1097,6 +1234,7 @@
 	},
 	{
 		"zh": "糖果",
+		"cn": "糖果",
 		"en": "candies",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1105,6 +1243,7 @@
 	},
 	{
 		"zh": "恐龍",
+		"cn": "恐龙",
 		"en": "dinosaurs",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1113,6 +1252,7 @@
 	},
 	{
 		"zh": "音樂類型",
+		"cn": "音乐类型",
 		"en": "types of music",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1121,6 +1261,7 @@
 	},
 	{
 		"zh": "天氣現象",
+		"cn": "天气现象",
 		"en": "weather phenomena",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1129,6 +1270,7 @@
 	},
 	{
 		"zh": "調味料",
+		"cn": "调味料",
 		"en": "condiments",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1137,6 +1279,7 @@
 	},
 	{
 		"zh": "鞋子",
+		"cn": "鞋子",
 		"en": "shoes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1145,6 +1288,7 @@
 	},
 	{
 		"zh": "捷運站",
+		"cn": "地铁站",
 		"en": "metro stations",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1153,6 +1297,7 @@
 	},
 	{
 		"zh": "手動工具",
+		"cn": "手动工具",
 		"en": "hand tools",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1161,6 +1306,7 @@
 	},
 	{
 		"zh": "電動工具",
+		"cn": "电动工具",
 		"en": "power tools",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1169,6 +1315,7 @@
 	},
 	{
 		"zh": "早餐食物",
+		"cn": "早餐食物",
 		"en": "breakfast foods",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1177,6 +1324,7 @@
 	},
 	{
 		"zh": "港式茶點",
+		"cn": "港式茶点",
 		"en": "dim sum",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1185,6 +1333,7 @@
 	},
 	{
 		"zh": "文具",
+		"cn": "文具",
 		"en": "stationery",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1193,6 +1342,7 @@
 	},
 	{
 		"zh": "心理疾病",
+		"cn": "心理疾病",
 		"en": "mental illnesses",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1201,6 +1351,7 @@
 	},
 	{
 		"zh": "甜點",
+		"cn": "甜点",
 		"en": "desserts",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1209,6 +1360,7 @@
 	},
 	{
 		"zh": "家具",
+		"cn": "家具",
 		"en": "furniture",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1217,6 +1369,7 @@
 	},
 	{
 		"zh": "肉類",
+		"cn": "肉类",
 		"en": "meats",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1225,6 +1378,7 @@
 	},
 	{
 		"zh": "實境秀",
+		"cn": "真人秀",
 		"en": "reality shows",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1233,6 +1387,7 @@
 	},
 	{
 		"zh": "舞蹈",
+		"cn": "舞蹈",
 		"en": "dances",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1241,6 +1396,7 @@
 	},
 	{
 		"zh": "神話生物",
+		"cn": "神话生物",
 		"en": "mythological creatures",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1249,6 +1405,7 @@
 	},
 	{
 		"zh": "童話人物",
+		"cn": "童话人物",
 		"en": "fairy tale characters",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1257,6 +1414,7 @@
 	},
 	{
 		"zh": "動物叫聲",
+		"cn": "动物叫声",
 		"en": "animal sounds",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1265,6 +1423,7 @@
 	},
 	{
 		"zh": "寶石",
+		"cn": "宝石",
 		"en": "gemstones",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1273,6 +1432,7 @@
 	},
 	{
 		"zh": "電台",
+		"cn": "电台",
 		"en": "radio stations",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1281,6 +1441,7 @@
 	},
 	{
 		"zh": "烹飪方式",
+		"cn": "烹饪方式",
 		"en": "cooking methods",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1289,6 +1450,7 @@
 	},
 	{
 		"zh": "披薩配料",
+		"cn": "披萨配料",
 		"en": "pizza toppings",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1297,6 +1459,7 @@
 	},
 	{
 		"zh": "熱飲",
+		"cn": "热饮",
 		"en": "hot beverages",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1305,6 +1468,7 @@
 	},
 	{
 		"zh": "卡牌遊戲",
+		"cn": "卡牌游戏",
 		"en": "card games",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1313,6 +1477,7 @@
 	},
 	{
 		"zh": "全穀根莖類",
+		"cn": "全谷根茎类",
 		"en": "grains and starches",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1321,6 +1486,7 @@
 	},
 	{
 		"zh": "乳製品",
+		"cn": "乳制品",
 		"en": "dairy products",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1329,6 +1495,7 @@
 	},
 	{
 		"zh": "冰淇淋品牌",
+		"cn": "冰淇淋品牌",
 		"en": "ice cream brands",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1337,6 +1504,7 @@
 	},
 	{
 		"zh": "名畫",
+		"cn": "名画",
 		"en": "famous paintings",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1345,6 +1513,7 @@
 	},
 	{
 		"zh": "零食",
+		"cn": "零食",
 		"en": "snacks",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1353,6 +1522,7 @@
 	},
 	{
 		"zh": "戶外活動",
+		"cn": "户外活动",
 		"en": "outdoor activities",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1361,6 +1531,7 @@
 	},
 	{
 		"zh": "武術",
+		"cn": "武术",
 		"en": "martial arts",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1369,6 +1540,7 @@
 	},
 	{
 		"zh": "韓團",
+		"cn": "韩团",
 		"en": "K-pop groups",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1377,6 +1549,7 @@
 	},
 	{
 		"zh": "超級英雄",
+		"cn": "超级英雄",
 		"en": "superheroes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1385,6 +1558,7 @@
 	},
 	{
 		"zh": "廚房用具",
+		"cn": "厨房用具",
 		"en": "kitchen utensils",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1393,6 +1567,7 @@
 	},
 	{
 		"zh": "奧運項目",
+		"cn": "奥运项目",
 		"en": "Olympic sports",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1401,6 +1576,7 @@
 	},
 	{
 		"zh": "鬼怪",
+		"cn": "鬼怪",
 		"en": "ghosts and monsters",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1409,6 +1585,7 @@
 	},
 	{
 		"zh": "電腦部件",
+		"cn": "电脑部件",
 		"en": "computer parts",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1417,6 +1594,7 @@
 	},
 	{
 		"zh": "新聞網站",
+		"cn": "新闻网站",
 		"en": "news websites",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1425,6 +1603,7 @@
 	},
 	{
 		"zh": "韓劇",
+		"cn": "韩剧",
 		"en": "Korean dramas",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1433,6 +1612,7 @@
 	},
 	{
 		"zh": "科幻電影",
+		"cn": "科幻电影",
 		"en": "sci-fi movies",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1441,6 +1621,7 @@
 	},
 	{
 		"zh": "汽車部件",
+		"cn": "汽车部件",
 		"en": "car parts",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1449,6 +1630,7 @@
 	},
 	{
 		"zh": "玩具",
+		"cn": "玩具",
 		"en": "toys",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1457,6 +1639,7 @@
 	},
 	{
 		"zh": "樂器",
+		"cn": "乐器",
 		"en": "musical instruments",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1465,6 +1648,7 @@
 	},
 	{
 		"zh": "爬蟲類",
+		"cn": "爬虫类",
 		"en": "reptiles",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1473,6 +1657,7 @@
 	},
 	{
 		"zh": "情緒",
+		"cn": "情绪",
 		"en": "emotions",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1481,6 +1666,7 @@
 	},
 	{
 		"zh": "夜市小吃",
+		"cn": "夜市小吃",
 		"en": "night market snacks",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1489,6 +1675,7 @@
 	},
 	{
 		"zh": "兒歌",
+		"cn": "儿歌",
 		"en": "children’s songs",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1497,6 +1684,7 @@
 	},
 	{
 		"zh": "恐怖片",
+		"cn": "恐怖片",
 		"en": "horror movies",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1505,6 +1693,7 @@
 	},
 	{
 		"zh": "醬料",
+		"cn": "酱料",
 		"en": "sauces",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1513,6 +1702,7 @@
 	},
 	{
 		"zh": "電影系列",
+		"cn": "电影系列",
 		"en": "movie franchises",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1521,6 +1711,7 @@
 	},
 	{
 		"zh": "喜劇片",
+		"cn": "喜剧片",
 		"en": "comedies",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1529,6 +1720,7 @@
 	},
 	{
 		"zh": "犯罪行為",
+		"cn": "犯罪行为",
 		"en": "crimes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1537,6 +1729,7 @@
 	},
 	{
 		"zh": "家電用品",
+		"cn": "家电用品",
 		"en": "home appliances",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1545,6 +1738,7 @@
 	},
 	{
 		"zh": "吉祥物",
+		"cn": "吉祥物",
 		"en": "mascots",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1553,6 +1747,7 @@
 	},
 	{
 		"zh": "舞蹈動作",
+		"cn": "舞蹈动作",
 		"en": "dance moves",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1561,6 +1756,7 @@
 	},
 	{
 		"zh": "酒精飲料",
+		"cn": "酒精饮料",
 		"en": "alcoholic beverages",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1569,6 +1765,7 @@
 	},
 	{
 		"zh": "飲料店",
+		"cn": "饮料店",
 		"en": "tea shops",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1577,6 +1774,7 @@
 	},
 	{
 		"zh": "手搖飲",
+		"cn": "现制茶饮",
 		"en": "tea shop drinks",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1585,6 +1783,7 @@
 	},
 	{
 		"zh": "廣告標語",
+		"cn": "广告标语",
 		"en": "ad slogans",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1593,6 +1792,7 @@
 	},
 	{
 		"zh": "餐具",
+		"cn": "餐具",
 		"en": "tableware",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1601,6 +1801,7 @@
 	},
 	{
 		"zh": "顏色",
+		"cn": "颜色",
 		"en": "colors",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1609,6 +1810,7 @@
 	},
 	{
 		"zh": "時間",
+		"cn": "时间",
 		"en": "time",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1617,6 +1819,7 @@
 	},
 	{
 		"zh": "形狀",
+		"cn": "形状",
 		"en": "shapes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1625,6 +1828,7 @@
 	},
 	{
 		"zh": "一次性用品",
+		"cn": "一次性用品",
 		"en": "disposable items",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1633,6 +1837,7 @@
 	},
 	{
 		"zh": "單位",
+		"cn": "单位",
 		"en": "units",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1641,6 +1846,7 @@
 	},
 	{
 		"zh": "量詞",
+		"cn": "量词",
 		"en": "measure words",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1649,6 +1855,7 @@
 	},
 	{
 		"zh": "小說",
+		"cn": "小说",
 		"en": "novels",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1657,6 +1864,7 @@
 	},
 	{
 		"zh": "容器",
+		"cn": "容器",
 		"en": "containers",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1665,6 +1873,7 @@
 	},
 	{
 		"zh": "火鍋料",
+		"cn": "火锅料",
 		"en": "hot pot ingredients",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1673,6 +1882,7 @@
 	},
 	{
 		"zh": "速食",
+		"cn": "快餐",
 		"en": "fast food",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1681,6 +1891,7 @@
 	},
 	{
 		"zh": "素食",
+		"cn": "素食",
 		"en": "vegetarian food",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1689,6 +1900,7 @@
 	},
 	{
 		"zh": "健身動作",
+		"cn": "健身动作",
 		"en": "fitness exercises",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1697,6 +1909,7 @@
 	},
 	{
 		"zh": "建築物類型",
+		"cn": "建筑物类型",
 		"en": "building types",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1705,6 +1918,7 @@
 	},
 	{
 		"zh": "公共設施",
+		"cn": "公共设施",
 		"en": "public facilities",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1713,6 +1927,7 @@
 	},
 	{
 		"zh": "休閒娛樂場所",
+		"cn": "休闲娱乐场所",
 		"en": "leisure venues",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1721,6 +1936,7 @@
 	},
 	{
 		"zh": "運動用品",
+		"cn": "运动用品",
 		"en": "sports equipment",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1729,6 +1945,7 @@
 	},
 	{
 		"zh": "家常菜",
+		"cn": "家常菜",
 		"en": "home-cooked dishes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1737,6 +1954,7 @@
 	},
 	{
 		"zh": "湯",
+		"cn": "汤",
 		"en": "soups",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1745,6 +1963,7 @@
 	},
 	{
 		"zh": "麵料理",
+		"cn": "面料理",
 		"en": "noodle dishes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1753,6 +1972,7 @@
 	},
 	{
 		"zh": "飯料理",
+		"cn": "饭料理",
 		"en": "rice dishes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1761,6 +1981,7 @@
 	},
 	{
 		"zh": "燒烤食材",
+		"cn": "烧烤食材",
 		"en": "barbecue ingredients",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1769,6 +1990,7 @@
 	},
 	{
 		"zh": "日式料理",
+		"cn": "日式料理",
 		"en": "Japanese dishes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1777,6 +1999,7 @@
 	},
 	{
 		"zh": "韓式料理",
+		"cn": "韩式料理",
 		"en": "Korean dishes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1785,6 +2008,7 @@
 	},
 	{
 		"zh": "台灣辦桌菜",
+		"cn": "台湾办桌菜",
 		"en": null,
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1793,6 +2017,7 @@
 	},
 	{
 		"zh": "蛋糕",
+		"cn": "蛋糕",
 		"en": "cakes",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1801,6 +2026,7 @@
 	},
 	{
 		"zh": "餅乾",
+		"cn": "饼干",
 		"en": "cookies",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1809,6 +2035,7 @@
 	},
 	{
 		"zh": "果汁",
+		"cn": "果汁",
 		"en": "juice",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1817,6 +2044,7 @@
 	},
 	{
 		"zh": "水生植物",
+		"cn": "水生植物",
 		"en": "aquatic plants",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1825,6 +2053,7 @@
 	},
 	{
 		"zh": "草食動物",
+		"cn": "草食动物",
 		"en": "herbivores",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1833,6 +2062,7 @@
 	},
 	{
 		"zh": "農場動物",
+		"cn": "农场动物",
 		"en": "farm animals",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1841,6 +2071,7 @@
 	},
 	{
 		"zh": "夜行性動物",
+		"cn": "夜行性动物",
 		"en": "nocturnal animals",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1849,6 +2080,7 @@
 	},
 	{
 		"zh": "礦物",
+		"cn": "矿物",
 		"en": "minerals",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1857,6 +2089,7 @@
 	},
 	{
 		"zh": "金屬",
+		"cn": "金属",
 		"en": "metals",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1865,6 +2098,7 @@
 	},
 	{
 		"zh": "機場",
+		"cn": "机场",
 		"en": "airports",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1873,6 +2107,7 @@
 	},
 	{
 		"zh": "遊樂園",
+		"cn": "游乐园",
 		"en": "amusement parks",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1881,6 +2116,7 @@
 	},
 	{
 		"zh": "銀行",
+		"cn": "银行",
 		"en": "banks",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1889,6 +2125,7 @@
 	},
 	{
 		"zh": "社群平台",
+		"cn": "社交平台",
 		"en": "social media platforms",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1897,6 +2134,7 @@
 	},
 	{
 		"zh": "電玩角色",
+		"cn": "电子游戏角色",
 		"en": "video game characters",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1905,6 +2143,7 @@
 	},
 	{
 		"zh": "攝影器材",
+		"cn": "摄影器材",
 		"en": "photography gear",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1913,6 +2152,7 @@
 	},
 	{
 		"zh": "學校社團",
+		"cn": "学校社团",
 		"en": "school clubs",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1921,6 +2161,7 @@
 	},
 	{
 		"zh": "遊樂設施",
+		"cn": "游乐设施",
 		"en": "amusement rides",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1929,6 +2170,7 @@
 	},
 	{
 		"zh": "政府部門",
+		"cn": "政府部门",
 		"en": "government departments",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1937,6 +2179,7 @@
 	},
 	{
 		"zh": "親屬稱謂",
+		"cn": "亲属称谓",
 		"en": "kinship terms",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1945,6 +2188,7 @@
 	},
 	{
 		"zh": "童年遊戲",
+		"cn": "童年游戏",
 		"en": "childhood games",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1953,6 +2197,7 @@
 	},
 	{
 		"zh": "寵物用品",
+		"cn": "宠物用品",
 		"en": "pet supplies",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1961,6 +2206,7 @@
 	},
 	{
 		"zh": "化妝品",
+		"cn": "化妆品",
 		"en": "makeup products",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1969,6 +2215,7 @@
 	},
 	{
 		"zh": "露營裝備",
+		"cn": "露营装备",
 		"en": "camping gear",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1977,6 +2224,7 @@
 	},
 	{
 		"zh": "水上運動",
+		"cn": "水上运动",
 		"en": "water sports",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1985,6 +2233,7 @@
 	},
 	{
 		"zh": "冬季運動",
+		"cn": "冬季运动",
 		"en": "winter sports",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -1993,6 +2242,7 @@
 	},
 	{
 		"zh": "田徑項目",
+		"cn": "田径项目",
 		"en": "track and field events",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2001,6 +2251,7 @@
 	},
 	{
 		"zh": "健身器材",
+		"cn": "健身器材",
 		"en": "gym equipment",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2009,6 +2260,7 @@
 	},
 	{
 		"zh": "動畫電影",
+		"cn": "动画电影",
 		"en": "animated films",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2017,6 +2269,7 @@
 	},
 	{
 		"zh": "愛情片",
+		"cn": "爱情片",
 		"en": "romance films",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2025,6 +2278,7 @@
 	},
 	{
 		"zh": "動作片",
+		"cn": "动作片",
 		"en": "action films",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2033,6 +2287,7 @@
 	},
 	{
 		"zh": "紀錄片",
+		"cn": "纪录片",
 		"en": "documentary films",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2041,6 +2296,7 @@
 	},
 	{
 		"zh": "台灣電影",
+		"cn": "台湾电影",
 		"en": null,
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2049,6 +2305,7 @@
 	},
 	{
 		"zh": "日劇",
+		"cn": "日剧",
 		"en": "Japanese TV dramas",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2057,6 +2314,7 @@
 	},
 	{
 		"zh": "美劇",
+		"cn": "美剧",
 		"en": "American TV series",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2065,6 +2323,7 @@
 	},
 	{
 		"zh": "獎項",
+		"cn": "奖项",
 		"en": "awards",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2073,6 +2332,7 @@
 	},
 	{
 		"zh": "饒舌歌手",
+		"cn": "说唱歌手",
 		"en": "rappers",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2081,6 +2341,7 @@
 	},
 	{
 		"zh": "神話故事",
+		"cn": "神话故事",
 		"en": "myths",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2089,6 +2350,7 @@
 	},
 	{
 		"zh": "繪畫用具",
+		"cn": "绘画用具",
 		"en": "art supplies",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2097,6 +2359,7 @@
 	},
 	{
 		"zh": "身體症狀",
+		"cn": "身体症状",
 		"en": "symptoms",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2105,6 +2368,7 @@
 	},
 	{
 		"zh": "醫院科別",
+		"cn": "医院科室",
 		"en": "hospital departments",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2113,6 +2377,7 @@
 	},
 	{
 		"zh": "數學名詞",
+		"cn": "数学名词",
 		"en": "math terms",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2121,6 +2386,7 @@
 	},
 	{
 		"zh": "可回收物",
+		"cn": "可回收物",
 		"en": "recyclable items",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2129,6 +2395,7 @@
 	},
 	{
 		"zh": "防災用品",
+		"cn": "防灾用品",
 		"en": "emergency supplies",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2137,6 +2404,7 @@
 	},
 	{
 		"zh": "壽司",
+		"cn": "寿司",
 		"en": "sushi",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2145,6 +2413,7 @@
 	},
 	{
 		"zh": "死法",
+		"cn": "死法",
 		"en": "ways to die",
 		"category": "一般主題",
 		"breadth": "2中等",
@@ -2153,6 +2422,7 @@
 	},
 	{
 		"zh": "泰式料理",
+		"cn": "泰式料理",
 		"en": "Thai dishes",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2161,6 +2431,7 @@
 	},
 	{
 		"zh": "義式料理",
+		"cn": "意大利菜",
 		"en": "Italian dishes",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2169,6 +2440,7 @@
 	},
 	{
 		"zh": "菇類",
+		"cn": "菇类",
 		"en": "mushrooms",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2177,6 +2449,7 @@
 	},
 	{
 		"zh": "電信業者",
+		"cn": "电信运营商",
 		"en": "telecom providers",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2185,6 +2458,7 @@
 	},
 	{
 		"zh": "寢具",
+		"cn": "寝具",
 		"en": "bedding",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2193,6 +2467,7 @@
 	},
 	{
 		"zh": "髮型",
+		"cn": "发型",
 		"en": "hairstyles",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2201,6 +2476,7 @@
 	},
 	{
 		"zh": "醫療器材",
+		"cn": "医疗器材",
 		"en": "medical devices",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2209,6 +2485,7 @@
 	},
 	{
 		"zh": "科學儀器",
+		"cn": "科学仪器",
 		"en": "scientific instruments",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2217,6 +2494,7 @@
 	},
 	{
 		"zh": "歌劇",
+		"cn": "歌剧",
 		"en": "operas",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2225,6 +2503,7 @@
 	},
 	{
 		"zh": "恐懼症",
+		"cn": "恐惧症",
 		"en": "phobias",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2233,6 +2512,7 @@
 	},
 	{
 		"zh": "皮克斯電影",
+		"cn": "皮克斯电影",
 		"en": "Pixar movies",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2241,6 +2521,7 @@
 	},
 	{
 		"zh": "釣魚用具",
+		"cn": "钓鱼用具",
 		"en": "fishing gear",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2249,6 +2530,7 @@
 	},
 	{
 		"zh": "寄生蟲",
+		"cn": "寄生虫",
 		"en": "parasites",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2257,6 +2539,7 @@
 	},
 	{
 		"zh": "蛇",
+		"cn": "蛇",
 		"en": "snakes",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2265,6 +2548,7 @@
 	},
 	{
 		"zh": "洗衣精品牌",
+		"cn": "洗衣液品牌",
 		"en": "laundry detergent brands",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2273,6 +2557,7 @@
 	},
 	{
 		"zh": "咖啡飲品",
+		"cn": "咖啡饮品",
 		"en": "coffee drinks",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2281,6 +2566,7 @@
 	},
 	{
 		"zh": "牙膏品牌",
+		"cn": "牙膏品牌",
 		"en": "toothpaste brands",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2289,6 +2575,7 @@
 	},
 	{
 		"zh": "帽子",
+		"cn": "帽子",
 		"en": "hats",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2297,6 +2584,7 @@
 	},
 	{
 		"zh": "偵探",
+		"cn": "侦探",
 		"en": "detectives",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2305,6 +2593,7 @@
 	},
 	{
 		"zh": "兩棲類",
+		"cn": "两栖类",
 		"en": "amphibians",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2313,6 +2602,7 @@
 	},
 	{
 		"zh": "魔術師",
+		"cn": "魔术师",
 		"en": "magicians",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2321,6 +2611,7 @@
 	},
 	{
 		"zh": "交通標誌",
+		"cn": "交通标志",
 		"en": "traffic signs",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2329,6 +2620,7 @@
 	},
 	{
 		"zh": "泡麵品牌",
+		"cn": "方便面品牌",
 		"en": "instant noodle brands",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2337,6 +2629,7 @@
 	},
 	{
 		"zh": "美髮產品",
+		"cn": "美发产品",
 		"en": "hair products",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2345,6 +2638,7 @@
 	},
 	{
 		"zh": "船",
+		"cn": "船",
 		"en": "boats",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2353,6 +2647,7 @@
 	},
 	{
 		"zh": "洗髮精品牌",
+		"cn": "洗发水品牌",
 		"en": "shampoo brands",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2361,6 +2656,7 @@
 	},
 	{
 		"zh": "虛構機器人",
+		"cn": "虚构机器人",
 		"en": "fictional robots",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2369,6 +2665,7 @@
 	},
 	{
 		"zh": "已滅絕生物",
+		"cn": "已灭绝生物",
 		"en": "extinct species",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2377,6 +2674,7 @@
 	},
 	{
 		"zh": "運動鞋品牌",
+		"cn": "运动鞋品牌",
 		"en": "sneaker brands",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2385,6 +2683,7 @@
 	},
 	{
 		"zh": "犬種",
+		"cn": "犬种",
 		"en": "dog breeds",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2393,6 +2692,7 @@
 	},
 	{
 		"zh": "籃球隊",
+		"cn": "篮球队",
 		"en": "basketball teams",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2401,6 +2701,7 @@
 	},
 	{
 		"zh": "棒球隊",
+		"cn": "棒球队",
 		"en": "baseball teams",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2409,6 +2710,7 @@
 	},
 	{
 		"zh": "茶",
+		"cn": "茶",
 		"en": "teas",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2417,6 +2719,7 @@
 	},
 	{
 		"zh": "嬰兒玩具",
+		"cn": "婴儿玩具",
 		"en": "baby toys",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2425,6 +2728,7 @@
 	},
 	{
 		"zh": "家中害蟲",
+		"cn": "家中害虫",
 		"en": "household pests",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2433,6 +2737,7 @@
 	},
 	{
 		"zh": "新年吉祥話",
+		"cn": "新年吉祥话",
 		"en": null,
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2441,6 +2746,7 @@
 	},
 	{
 		"zh": "食用油",
+		"cn": "食用油",
 		"en": "cooking oils",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2449,6 +2755,7 @@
 	},
 	{
 		"zh": "果醬",
+		"cn": "果酱",
 		"en": "jam",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2457,6 +2764,7 @@
 	},
 	{
 		"zh": "瓜類",
+		"cn": "瓜类",
 		"en": "melons",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2465,6 +2773,7 @@
 	},
 	{
 		"zh": "星球",
+		"cn": "星球",
 		"en": "planets",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2473,6 +2782,7 @@
 	},
 	{
 		"zh": "潛水裝備",
+		"cn": "潜水装备",
 		"en": "scuba gear",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2481,6 +2791,7 @@
 	},
 	{
 		"zh": "宗教",
+		"cn": "宗教",
 		"en": "religions",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2489,6 +2800,7 @@
 	},
 	{
 		"zh": "豆類",
+		"cn": "豆类",
 		"en": "beans",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2497,6 +2809,7 @@
 	},
 	{
 		"zh": "堅果",
+		"cn": "坚果",
 		"en": "nuts",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2505,6 +2818,7 @@
 	},
 	{
 		"zh": "海洋",
+		"cn": "海洋",
 		"en": "oceans",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2513,6 +2827,7 @@
 	},
 	{
 		"zh": "標點符號",
+		"cn": "标点符号",
 		"en": "punctuation marks",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2521,6 +2836,7 @@
 	},
 	{
 		"zh": "星座",
+		"cn": "星座",
 		"en": "constellations",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2529,6 +2845,7 @@
 	},
 	{
 		"zh": "寵物",
+		"cn": "宠物",
 		"en": "pets",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2537,6 +2854,7 @@
 	},
 	{
 		"zh": "會飛的交通工具",
+		"cn": "会飞的交通工具",
 		"en": "flying vehicles",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2545,6 +2863,7 @@
 	},
 	{
 		"zh": "詞性",
+		"cn": "词性",
 		"en": "parts of speech",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2553,6 +2872,7 @@
 	},
 	{
 		"zh": "家裡的空間",
+		"cn": "家里的空间",
 		"en": "rooms in a house",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2561,6 +2881,7 @@
 	},
 	{
 		"zh": "天氣",
+		"cn": "天气",
 		"en": "weather",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2569,6 +2890,7 @@
 	},
 	{
 		"zh": "中藥材",
+		"cn": "中药材",
 		"en": "Chinese medicinal herbs",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2577,6 +2899,7 @@
 	},
 	{
 		"zh": "地形",
+		"cn": "地形",
 		"en": "landforms",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2585,6 +2908,7 @@
 	},
 	{
 		"zh": "電商平台",
+		"cn": "电商平台",
 		"en": "online marketplaces",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2593,6 +2917,7 @@
 	},
 	{
 		"zh": "出版社",
+		"cn": "出版社",
 		"en": "publishers",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2601,6 +2926,7 @@
 	},
 	{
 		"zh": "發酵食品",
+		"cn": "发酵食品",
 		"en": "fermented foods",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2609,6 +2935,7 @@
 	},
 	{
 		"zh": "起司",
+		"cn": "奶酪",
 		"en": "cheese",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2617,6 +2944,7 @@
 	},
 	{
 		"zh": "貓咪品種",
+		"cn": "猫咪品种",
 		"en": "cat breeds",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2625,6 +2953,7 @@
 	},
 	{
 		"zh": "植物部位",
+		"cn": "植物部位",
 		"en": "plant parts",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2633,6 +2962,7 @@
 	},
 	{
 		"zh": "骨骼名稱",
+		"cn": "骨骼名称",
 		"en": "bones",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2641,6 +2971,7 @@
 	},
 	{
 		"zh": "台灣縣市",
+		"cn": "台湾县市",
 		"en": null,
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2649,6 +2980,7 @@
 	},
 	{
 		"zh": "南美洲國家",
+		"cn": "南美洲国家",
 		"en": "South American countries",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2657,6 +2989,7 @@
 	},
 	{
 		"zh": "台灣原住民族",
+		"cn": "台湾原住民族",
 		"en": null,
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2665,6 +2998,7 @@
 	},
 	{
 		"zh": "節氣",
+		"cn": "节气",
 		"en": null,
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2673,6 +3007,7 @@
 	},
 	{
 		"zh": "棒球守備位置",
+		"cn": "棒球守备位置",
 		"en": "baseball fielding positions",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2681,6 +3016,7 @@
 	},
 	{
 		"zh": "瑜伽體式",
+		"cn": "瑜伽体式",
 		"en": "yoga poses",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2689,6 +3025,7 @@
 	},
 	{
 		"zh": "樂譜符號",
+		"cn": "乐谱符号",
 		"en": "musical notation symbols",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2697,6 +3034,7 @@
 	},
 	{
 		"zh": "弦樂器",
+		"cn": "弦乐器",
 		"en": "string instruments",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2705,6 +3043,7 @@
 	},
 	{
 		"zh": "葬法",
+		"cn": "葬法",
 		"en": "burial methods",
 		"category": "一般主題",
 		"breadth": "3特定",
@@ -2713,6 +3052,7 @@
 	},
 	{
 		"zh": "電影台詞",
+		"cn": "电影台词",
 		"en": "movie quotes",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2721,6 +3061,7 @@
 	},
 	{
 		"zh": "超商會有的東西",
+		"cn": "超商会有的东西",
 		"en": "things at a convenience store",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2729,6 +3070,7 @@
 	},
 	{
 		"zh": "會用完的東西",
+		"cn": "会用完的东西",
 		"en": "things you run out of",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2737,6 +3079,7 @@
 	},
 	{
 		"zh": "通常是圓形的東西",
+		"cn": "通常是圆形的东西",
 		"en": "things that are usually round",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2745,6 +3088,7 @@
 	},
 	{
 		"zh": "好市多會有的東西",
+		"cn": "好市多会有的东西",
 		"en": "things at Costco",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2753,6 +3097,7 @@
 	},
 	{
 		"zh": "鹹的食物",
+		"cn": "咸的食物",
 		"en": "foods that are salty",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2761,6 +3106,7 @@
 	},
 	{
 		"zh": "台幣一百元內的物品",
+		"cn": "台币一百元内的物品",
 		"en": "items that cost less than 5 USD",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2769,6 +3115,7 @@
 	},
 	{
 		"zh": "海裡會有的東西",
+		"cn": "海里会有的东西",
 		"en": "things in the ocean",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2777,6 +3124,7 @@
 	},
 	{
 		"zh": "通常是紅色的東西",
+		"cn": "通常是红色的东西",
 		"en": "things that are usually red",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2785,6 +3133,7 @@
 	},
 	{
 		"zh": "通常是方形的東西",
+		"cn": "通常是方形的东西",
 		"en": "things that are usually square",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2793,6 +3142,7 @@
 	},
 	{
 		"zh": "會飛的東西",
+		"cn": "会飞的东西",
 		"en": "things that fly",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2801,6 +3151,7 @@
 	},
 	{
 		"zh": "浴室會有的東西",
+		"cn": "浴室会有的东西",
 		"en": "things in a bathroom",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2809,6 +3160,7 @@
 	},
 	{
 		"zh": "在這個房間的東西",
+		"cn": "在这个房间的东西",
 		"en": "things in this room",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2817,6 +3169,7 @@
 	},
 	{
 		"zh": "冰箱會有的東西",
+		"cn": "冰箱会有的东西",
 		"en": "things in a fridge",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2825,6 +3178,7 @@
 	},
 	{
 		"zh": "天空中會有的東西",
+		"cn": "天空中会有的东西",
 		"en": "things in the sky",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2833,6 +3187,7 @@
 	},
 	{
 		"zh": "通常是綠色的東西",
+		"cn": "通常是绿色的东西",
 		"en": "things that are usually green",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2841,6 +3196,7 @@
 	},
 	{
 		"zh": "用蛋做的食物/料理",
+		"cn": "用蛋做的食物/料理",
 		"en": "foods/dishes made with eggs",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2849,6 +3205,7 @@
 	},
 	{
 		"zh": "用炸的食物/料理",
+		"cn": "用炸的食物/料理",
 		"en": "deep-fried foods/dishes",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2857,6 +3214,7 @@
 	},
 	{
 		"zh": "四隻腳的哺乳類",
+		"cn": "四只脚的哺乳类",
 		"en": "mammals with four legs",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2865,6 +3223,7 @@
 	},
 	{
 		"zh": "有續集的電影",
+		"cn": "有续集的电影",
 		"en": "movies with sequels",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2873,6 +3232,7 @@
 	},
 	{
 		"zh": "沒有球的運動",
+		"cn": "没有球的运动",
 		"en": "sports that do not use a ball",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2881,6 +3241,7 @@
 	},
 	{
 		"zh": "有地名的食物/料理",
+		"cn": "有地名的食物/料理",
 		"en": "foods/dishes named after a place",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2889,6 +3250,7 @@
 	},
 	{
 		"zh": "百貨公司會有的東西",
+		"cn": "百货公司会有的东西",
 		"en": "things in a department store",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2897,6 +3259,7 @@
 	},
 	{
 		"zh": "傳統市場會有的東西",
+		"cn": "传统市场会有的东西",
 		"en": "things at a traditional market",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2905,6 +3268,7 @@
 	},
 	{
 		"zh": "夜市會有的東西",
+		"cn": "夜市会有的东西",
 		"en": null,
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2913,6 +3277,7 @@
 	},
 	{
 		"zh": "五金行會有的東西",
+		"cn": "五金行会有的东西",
 		"en": null,
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2921,6 +3286,7 @@
 	},
 	{
 		"zh": "醫院會有的東西",
+		"cn": "医院会有的东西",
 		"en": "things in a hospital",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2929,6 +3295,7 @@
 	},
 	{
 		"zh": "超市會有的東西",
+		"cn": "超市会有的东西",
 		"en": "things in a supermarket",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2937,6 +3304,7 @@
 	},
 	{
 		"zh": "教室會有的東西",
+		"cn": "教室会有的东西",
 		"en": "things in a classroom",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2945,6 +3313,7 @@
 	},
 	{
 		"zh": "圖書館會有的東西",
+		"cn": "图书馆会有的东西",
 		"en": "things in a library",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2953,6 +3322,7 @@
 	},
 	{
 		"zh": "廚房會有的東西",
+		"cn": "厨房会有的东西",
 		"en": "things in a kitchen",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2961,6 +3331,7 @@
 	},
 	{
 		"zh": "手機能做的事",
+		"cn": "手机能做的事",
 		"en": "things a phone can do",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2969,6 +3340,7 @@
 	},
 	{
 		"zh": "飯店客房會有的東西",
+		"cn": "饭店客房会有的东西",
 		"en": "things in a hotel room",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2977,6 +3349,7 @@
 	},
 	{
 		"zh": "書包會有的東西",
+		"cn": "书包会有的东西",
 		"en": "things in a schoolbag",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2985,6 +3358,7 @@
 	},
 	{
 		"zh": "火鍋店會有的東西",
+		"cn": "火锅店会有的东西",
 		"en": "things in a hot pot restaurant",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -2993,6 +3367,7 @@
 	},
 	{
 		"zh": "婚禮會有的東西",
+		"cn": "婚礼会有的东西",
 		"en": "things at a wedding",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -3001,6 +3376,7 @@
 	},
 	{
 		"zh": "辦公室會有的東西",
+		"cn": "办公室会有的东西",
 		"en": "things in an office",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -3009,6 +3385,7 @@
 	},
 	{
 		"zh": "麥當勞會有的東西",
+		"cn": "麦当劳会有的东西",
 		"en": "things at McDonald's",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -3017,6 +3394,7 @@
 	},
 	{
 		"zh": "地底下會有的東西",
+		"cn": "地底下会有的东西",
 		"en": "things underground",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -3025,6 +3403,7 @@
 	},
 	{
 		"zh": "在學校會做的事",
+		"cn": "在学校会做的事",
 		"en": "things you do at school",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -3033,6 +3412,7 @@
 	},
 	{
 		"zh": "公園會有的東西",
+		"cn": "公园会有的东西",
 		"en": "things in a park",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -3041,6 +3421,7 @@
 	},
 	{
 		"zh": "旅行會帶的東西",
+		"cn": "旅行会带的东西",
 		"en": "things to bring on a trip",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -3049,6 +3430,7 @@
 	},
 	{
 		"zh": "在家裡會做的事",
+		"cn": "在家里会做的事",
 		"en": "things you do at home",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -3057,6 +3439,7 @@
 	},
 	{
 		"zh": "在公園會做的事",
+		"cn": "在公园会做的事",
 		"en": "things you do at a park",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -3065,6 +3448,7 @@
 	},
 	{
 		"zh": "在海邊會做的事",
+		"cn": "在海边会做的事",
 		"en": "things you do at the beach",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -3073,6 +3457,7 @@
 	},
 	{
 		"zh": "旅遊會做的事",
+		"cn": "旅游会做的事",
 		"en": "things you do while traveling",
 		"category": "創意主題",
 		"breadth": "1廣泛",
@@ -3081,6 +3466,7 @@
 	},
 	{
 		"zh": "遲到的理由",
+		"cn": "迟到的理由",
 		"en": "reasons why you're late",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3089,6 +3475,7 @@
 	},
 	{
 		"zh": "有拉鍊的物品",
+		"cn": "有拉链的物品",
 		"en": "items with zippers",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3097,6 +3484,7 @@
 	},
 	{
 		"zh": "有輪子但沒引擎的東西",
+		"cn": "有轮子但没引擎的东西",
 		"en": "things with wheels but without engine",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3105,6 +3493,7 @@
 	},
 	{
 		"zh": "有螢幕的東西",
+		"cn": "有萤幕的东西",
 		"en": "things with screens",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3113,6 +3502,7 @@
 	},
 	{
 		"zh": "有麵包的食物/料理",
+		"cn": "有面包的食物/料理",
 		"en": "foods/dishes with bread",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3121,6 +3511,7 @@
 	},
 	{
 		"zh": "有外皮的食物/料理",
+		"cn": "有外皮的食物/料理",
 		"en": "foods/dishes with a wrapper or crust",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3129,6 +3520,7 @@
 	},
 	{
 		"zh": "用蒸的食物/料理",
+		"cn": "用蒸的食物/料理",
 		"en": "foods/dishes cooked with steam",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3137,6 +3529,7 @@
 	},
 	{
 		"zh": "會用竹籤串的食物/料理",
+		"cn": "会用竹签串的食物/料理",
 		"en": "foods/dishes served on skewers",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3145,6 +3538,7 @@
 	},
 	{
 		"zh": "用豆類做的食物/料理",
+		"cn": "用豆类做的食物/料理",
 		"en": "foods/dishes made from beans",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3153,6 +3547,7 @@
 	},
 	{
 		"zh": "人類沒有的身體部位",
+		"cn": "人类没有的身体部位",
 		"en": "body parts that humans do not have",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3161,6 +3556,7 @@
 	},
 	{
 		"zh": "有國際機場的城市",
+		"cn": "有国际机场的城市",
 		"en": "cities with an international airport",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3169,6 +3565,7 @@
 	},
 	{
 		"zh": "可以打破的東西",
+		"cn": "可以打破的东西",
 		"en": "things you can break",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3177,6 +3574,7 @@
 	},
 	{
 		"zh": "適合約會的地點",
+		"cn": "适合约会的地点",
 		"en": "date locations",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3185,6 +3583,7 @@
 	},
 	{
 		"zh": "以非人類為主角的電影",
+		"cn": "以非人类为主角的电影",
 		"en": "movies with non-human protagonists",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3193,6 +3592,7 @@
 	},
 	{
 		"zh": "有按鈕的東西",
+		"cn": "有按钮的东西",
 		"en": "things with buttons",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3201,6 +3601,7 @@
 	},
 	{
 		"zh": "會震動的東西",
+		"cn": "会震动的东西",
 		"en": "things that vibrate",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3209,6 +3610,7 @@
 	},
 	{
 		"zh": "有魔法的電影",
+		"cn": "有魔法的电影",
 		"en": "movies with magic",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3217,6 +3619,7 @@
 	},
 	{
 		"zh": "關於戰爭的電影",
+		"cn": "关于战争的电影",
 		"en": "movies about war",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3225,6 +3628,7 @@
 	},
 	{
 		"zh": "在超商可以做的事",
+		"cn": "在超商可以做的事",
 		"en": "things you can do at convenience stores",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3233,6 +3637,7 @@
 	},
 	{
 		"zh": "催淚的電影",
+		"cn": "催泪的电影",
 		"en": "tearjecker movies",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3241,6 +3646,7 @@
 	},
 	{
 		"zh": "防水的東西",
+		"cn": "防水的东西",
 		"en": "waterproof items",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3249,6 +3655,7 @@
 	},
 	{
 		"zh": "需要裝電池的東西",
+		"cn": "需要装电池的东西",
 		"en": "things that need batteries",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3257,6 +3664,7 @@
 	},
 	{
 		"zh": "會生吃的食物",
+		"cn": "会生吃的食物",
 		"en": "foods eaten raw",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3265,6 +3673,7 @@
 	},
 	{
 		"zh": "可以租的東西",
+		"cn": "可以租的东西",
 		"en": "things you rent",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3273,6 +3682,7 @@
 	},
 	{
 		"zh": "會飄/漂的東西",
+		"cn": "会飘/漂的东西",
 		"en": "things that float",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3281,6 +3691,7 @@
 	},
 	{
 		"zh": "用雙手才能做的事",
+		"cn": "用双手才能做的事",
 		"en": "things you do with both hands",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3289,6 +3700,7 @@
 	},
 	{
 		"zh": "外來語",
+		"cn": "外来语",
 		"en": "loanwords",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3297,6 +3709,7 @@
 	},
 	{
 		"zh": "上面有數字的物品",
+		"cn": "上面有数字的物品",
 		"en": "items with numbers on them",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3305,6 +3718,7 @@
 	},
 	{
 		"zh": "用嘴巴才能做的事",
+		"cn": "用嘴巴才能做的事",
 		"en": "things you do with your mouth",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3313,6 +3727,7 @@
 	},
 	{
 		"zh": "一片一片的東西",
+		"cn": "一片一片的东西",
 		"en": "things counted with pieces",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3321,6 +3736,7 @@
 	},
 	{
 		"zh": "一顆一顆的東西",
+		"cn": "一颗一颗的东西",
 		"en": null,
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3329,6 +3745,7 @@
 	},
 	{
 		"zh": "一根一根的東西",
+		"cn": "一根一根的东西",
 		"en": null,
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3337,6 +3754,7 @@
 	},
 	{
 		"zh": "由書改編的電影",
+		"cn": "由书改编的电影",
 		"en": "movies based on books",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3345,6 +3763,7 @@
 	},
 	{
 		"zh": "一雙一雙的東西",
+		"cn": "一双一双的东西",
 		"en": "things counted with pairs",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3353,6 +3772,7 @@
 	},
 	{
 		"zh": "有腳但不能走的東西",
+		"cn": "有脚但不能走的东西",
 		"en": "things with legs that cannot walk",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3361,6 +3781,7 @@
 	},
 	{
 		"zh": "有指針的東西",
+		"cn": "有指针的东西",
 		"en": "things with an indicator",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3369,6 +3790,7 @@
 	},
 	{
 		"zh": "能貼在冰箱上的東西",
+		"cn": "能贴在冰箱上的东西",
 		"en": "things you can post on a fridge",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3377,6 +3799,7 @@
 	},
 	{
 		"zh": "不是葉子的蔬菜",
+		"cn": "不是叶子的蔬菜",
 		"en": "vegetables that are not leaves",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3385,6 +3808,7 @@
 	},
 	{
 		"zh": "飲料的配料",
+		"cn": "饮料的配料",
 		"en": "drink toppings",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3393,6 +3817,7 @@
 	},
 	{
 		"zh": "會游泳的動物",
+		"cn": "会游泳的动物",
 		"en": "animals that can swim",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3401,6 +3826,7 @@
 	},
 	{
 		"zh": "通常有黑白兩色的東西",
+		"cn": "通常有黑白两色的东西",
 		"en": "things that are usually black and white",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3409,6 +3835,7 @@
 	},
 	{
 		"zh": "超過四隻腳的動物",
+		"cn": "超过四只脚的动物",
 		"en": "animals with more than 4 legs",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3417,6 +3844,7 @@
 	},
 	{
 		"zh": "會發出聲音的物品",
+		"cn": "会发出声音的物品",
 		"en": "itmes that make sound",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3425,6 +3853,7 @@
 	},
 	{
 		"zh": "國旗上有星星的國家",
+		"cn": "国旗上有星星的国家",
 		"en": "countries whose flags have stars",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3433,6 +3862,7 @@
 	},
 	{
 		"zh": "國旗上有三種顏色的國家",
+		"cn": "国旗上有三种颜色的国家",
 		"en": "countries whose flags use 3 colors",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3441,6 +3871,7 @@
 	},
 	{
 		"zh": "南半球的國家",
+		"cn": "南半球的国家",
 		"en": "countries in the Southern Hemisphere",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3449,6 +3880,7 @@
 	},
 	{
 		"zh": "曾舉辦奧運的都市",
+		"cn": "曾举办奥运的都市",
 		"en": "cities that have hosted the Olympics",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3457,6 +3889,7 @@
 	},
 	{
 		"zh": "會地震的國家",
+		"cn": "会地震的国家",
 		"en": "countries that have earthquakes",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3465,6 +3898,7 @@
 	},
 	{
 		"zh": "捷運轉運站",
+		"cn": "捷运转运站",
 		"en": "metro transfer stations",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3473,6 +3907,7 @@
 	},
 	{
 		"zh": "用人名命名的東西",
+		"cn": "用人名命名的东西",
 		"en": "things named after people",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3481,6 +3916,7 @@
 	},
 	{
 		"zh": "名字有顏色的地點",
+		"cn": "名字有颜色的地点",
 		"en": "places with a color in their name",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3489,6 +3925,7 @@
 	},
 	{
 		"zh": "改編成真人版的動畫",
+		"cn": "改编成真人版的动画",
 		"en": "animations adapted into live-action version",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3497,6 +3934,7 @@
 	},
 	{
 		"zh": "實驗室會有的東西",
+		"cn": "实验室会有的东西",
 		"en": "things in a lab",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3505,6 +3943,7 @@
 	},
 	{
 		"zh": "露營區會有的東西",
+		"cn": "露营区会有的东西",
 		"en": "things at a campsite",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3513,6 +3952,7 @@
 	},
 	{
 		"zh": "健身房會有的東西",
+		"cn": "健身房会有的东西",
 		"en": "things at the gym",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3521,6 +3961,7 @@
 	},
 	{
 		"zh": "海邊會有的東西",
+		"cn": "海边会有的东西",
 		"en": "things at the beach",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3529,6 +3970,7 @@
 	},
 	{
 		"zh": "理髮店會有的東西",
+		"cn": "理发店会有的东西",
 		"en": "things in a barbershop",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3537,6 +3979,7 @@
 	},
 	{
 		"zh": "花店會有的東西",
+		"cn": "花店会有的东西",
 		"en": "things in a flower shop",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3545,6 +3988,7 @@
 	},
 	{
 		"zh": "麵包店會有的東西",
+		"cn": "面包店会有的东西",
 		"en": "things in a bakery",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3553,6 +3997,7 @@
 	},
 	{
 		"zh": "咖啡廳會有的東西",
+		"cn": "咖啡厅会有的东西",
 		"en": "things in a café",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3561,6 +4006,7 @@
 	},
 	{
 		"zh": "汽車裡會有的東西",
+		"cn": "汽车里会有的东西",
 		"en": "things in a car",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3569,6 +4015,7 @@
 	},
 	{
 		"zh": "機場會有的東西",
+		"cn": "机场会有的东西",
 		"en": "things at an airport",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3577,6 +4024,7 @@
 	},
 	{
 		"zh": "飛機上會有的東西",
+		"cn": "飞机上会有的东西",
 		"en": "things on an airplane",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3585,6 +4033,7 @@
 	},
 	{
 		"zh": "錢包會有的東西",
+		"cn": "钱包会有的东西",
 		"en": "things in a wallet",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3593,6 +4042,7 @@
 	},
 	{
 		"zh": "自動販賣機會有的東西",
+		"cn": "自动贩卖机会有的东西",
 		"en": "things in a vending machine",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3601,6 +4051,7 @@
 	},
 	{
 		"zh": "夾娃娃機會有的東西",
+		"cn": "夹娃娃机会有的东西",
 		"en": "things in a claw machine",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3609,6 +4060,7 @@
 	},
 	{
 		"zh": "在健身房會做的事",
+		"cn": "在健身房会做的事",
 		"en": "things you do at the gym",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3617,6 +4069,7 @@
 	},
 	{
 		"zh": "在廚房會做的事",
+		"cn": "在厨房会做的事",
 		"en": "things you do in the kitchen",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3625,6 +4078,7 @@
 	},
 	{
 		"zh": "在浴室會做的事",
+		"cn": "在浴室会做的事",
 		"en": "things you do in the bathroom",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3633,6 +4087,7 @@
 	},
 	{
 		"zh": "露營會做的事",
+		"cn": "露营会做的事",
 		"en": "things you do while camping",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3641,6 +4096,7 @@
 	},
 	{
 		"zh": "過年會做的事",
+		"cn": "过年会做的事",
 		"en": null,
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3649,6 +4105,7 @@
 	},
 	{
 		"zh": "搭飛機時會做的事",
+		"cn": "搭飞机时会做的事",
 		"en": "things you do on a plane",
 		"category": "創意主題",
 		"breadth": "2中等",
@@ -3657,6 +4114,7 @@
 	},
 	{
 		"zh": "沒有海岸線的國家",
+		"cn": "没有海岸线的国家",
 		"en": "countries without coastlines",
 		"category": "創意主題",
 		"breadth": "3特定",
@@ -3665,6 +4123,7 @@
 	},
 	{
 		"zh": "需要骰子的遊戲",
+		"cn": "需要骰子的游戏",
 		"en": "games that need dice",
 		"category": "創意主題",
 		"breadth": "3特定",
@@ -3673,6 +4132,7 @@
 	},
 	{
 		"zh": "三個字以上的水果",
+		"cn": "三个字以上的水果",
 		"en": "fruits with 3 or more syllables",
 		"category": "創意主題",
 		"breadth": "3特定",
@@ -3681,6 +4141,7 @@
 	},
 	{
 		"zh": "名字有顏色的歌手或樂團",
+		"cn": "名字有颜色的歌手或乐团",
 		"en": "singers or bands whose names have colors",
 		"category": "創意主題",
 		"breadth": "3特定",
@@ -3689,6 +4150,7 @@
 	},
 	{
 		"zh": "有機器人的電影",
+		"cn": "有机器人的电影",
 		"en": "movies with robots",
 		"category": "創意主題",
 		"breadth": "3特定",
@@ -3697,6 +4159,7 @@
 	},
 	{
 		"zh": "ㄅ開頭的品牌",
+		"cn": "ㄅ开头的品牌",
 		"en": "brands starting with A",
 		"category": "創意主題",
 		"breadth": "3特定",
@@ -3705,6 +4168,7 @@
 	},
 	{
 		"zh": "ㄦ開頭的詞",
+		"cn": "ㄦ开头的词",
 		"en": "words starting with Z",
 		"category": "創意主題",
 		"breadth": "3特定",
@@ -3713,6 +4177,7 @@
 	},
 	{
 		"zh": "非犯罪的違法的行為",
+		"cn": "非犯罪的违法的行为",
 		"en": "illegal but non-criminal acts",
 		"category": "創意主題",
 		"breadth": "3特定",

@@ -87,6 +87,10 @@ it("synchronizes players and games, checks host privileges and transfers ownersh
 	expect(JSON.stringify(b.state)).not.toContain(a.token);
 	b.send({ type: "select", game: "word-turn" });
 	expect(await b.read()).toMatchObject({ type: "error" });
+	a.send({ type: "select", game: "quick-answer" });
+	const preview = await a.read();
+	expect(preview).toMatchObject({ room: { game: null, preview: "quick-answer" } });
+	expect(await b.read()).toEqual(preview);
 	a.send({ type: "select", game: "word-turn" });
 	const anomia = await a.read();
 	expect(anomia).toMatchObject({ room: { game: "word-turn" } });
@@ -199,13 +203,14 @@ it("starts Anomia after readiness and synchronizes draws without exposing the de
 	expect(started).toMatchObject({
 		room: {
 			game: "word-turn",
+			startsAt: expect.any(Number),
 			anomia: {
 				phase: "play",
 				mode: "table",
 				playerOrder: [String(b.id), String(a.id)],
 				questions: 25,
 				symbolCount: 6,
-				drawCount: 33,
+				drawCount: 28,
 			},
 		},
 	});
@@ -214,13 +219,213 @@ it("starts Anomia after readiness and synchronizes draws without exposing the de
 	expect(await b.read()).toEqual(started);
 
 	const board = started.room.anomia;
+	expect.assert("matchId" in started.room && typeof started.room.matchId === "string");
+	const reorder = {
+		type: "reorder",
+		matchId: started.room.matchId,
+		ids: [String(a.id), String(b.id)],
+	} satisfies Command;
+	b.send(reorder);
+	expect(await b.read()).toMatchObject({ type: "error" });
+	a.send({ ...reorder, ids: [String(a.id), String(a.id)] });
+	expect(await a.read()).toMatchObject({ type: "error" });
+	a.send(reorder);
+	const reordered = await a.read();
+	expect(reordered).toMatchObject({
+		room: {
+			anomia: {
+				playerOrder: reorder.ids,
+				players: [{ id: a.id }, { id: b.id }],
+				turn: board.turn,
+				active: board.active,
+				drawCount: board.drawCount,
+			},
+		},
+	});
+	expect(await b.read()).toEqual(reordered);
 	const drawer = board.active === a.id ? a : b;
 	const observer = drawer === a ? b : a;
+	drawer.send({ type: "anomiaDraw", turn: board.turn });
+	expect(await drawer.read()).toMatchObject({ type: "error", message: "倒數結束後才能翻牌" });
+	await new Promise<void>((resolve) => {
+		setTimeout(resolve, 3700);
+	});
 	drawer.send({ type: "anomiaDraw", turn: board.turn });
 	const afterDraw = await drawer.read();
 	expect.assert(hasAnomiaState(afterDraw));
 	expect(afterDraw.room.anomia.drawCount).toBe(board.drawCount - 1);
 	expect(await observer.read()).toEqual(afterDraw);
-	a.send({ type: "leave" });
-	b.send({ type: "leave" });
+	const active = afterDraw.room.anomia.active === a.id ? a : b;
+	const next = active === a ? b : a;
+	active.send({ type: "away", away: true });
+	const skipped = await next.read();
+	expect(skipped).toMatchObject({ room: { anomia: { active: next.id, drawCount: 27 } } });
+	expect(await active.read()).toEqual(skipped);
+	active.send({ type: "away", away: false });
+	const resumed = await next.read();
+	expect(resumed).toMatchObject({
+		room: {
+			players: [{ online: true }, { online: true }],
+			anomia: { active: next.id, drawCount: 27 },
+		},
+	});
+	expect(await active.read()).toEqual(resumed);
+	a.send({ type: "select", game: null });
+	expect(await a.read()).toMatchObject({ type: "error", message: "遊戲進行中" });
+	expect.assert("matchId" in started.room && typeof started.room.matchId === "string");
+	a.send({ type: "away", away: true });
+	expect(await a.read()).toMatchObject({ room: { actingHost: b.id } });
+	await b.read();
+	b.send({ type: "endGame", matchId: started.room.matchId });
+	const ended = await a.read();
+	expect(ended).toMatchObject({ room: { game: "word-turn", host: a.id } });
+	expect(ended).not.toHaveProperty("room.anomia");
+	expect(await b.read()).toEqual(ended);
+	a.close();
+	b.close();
+});
+
+it("keeps other players on results when a guest tries to reset the room", async () => {
+	const host = await enter("甲");
+	const guest = await enter("乙", host.code);
+	await host.read();
+	const sync = async () => {
+		const state = await host.read();
+		expect(await guest.read()).toEqual(state);
+		return state;
+	};
+	host.send({ type: "select", game: "word-turn" });
+	await sync();
+	guest.send({ type: "ready", ready: true });
+	await sync();
+	host.send({
+		type: "anomiaStart",
+		mode: "table",
+		playerOrder: [String(host.id), String(guest.id)],
+		language: "zh-cn-en",
+		filters: ["一般主題廣泛", "一般主題中等"],
+		questions: 25,
+		wildcards: true,
+	});
+	let state = await sync();
+	guest.send({ type: "select", game: null });
+	expect(await guest.read()).toMatchObject({ type: "error" });
+	await new Promise<void>((resolve) => {
+		setTimeout(resolve, 3700);
+	});
+	for (let i = 0; i < 60; i++) {
+		expect.assert(hasAnomiaState(state));
+		const board = state.room.anomia;
+		expect.assert("phase" in board);
+		if (board.phase === "finished") {
+			break;
+		}
+		if (board.phase === "duel") {
+			host.send({ type: "anomiaResult", turn: board.turn, winner: String(host.id) });
+		} else {
+			(board.active === host.id ? host : guest).send({ type: "anomiaDraw", turn: board.turn });
+		}
+		state = await sync();
+	}
+	expect(state).toMatchObject({ room: { anomia: { phase: "finished" } } });
+	guest.send({ type: "select", game: null });
+	expect(await guest.read()).toMatchObject({ type: "error" });
+	host.send({ type: "select", game: null });
+	expect(await sync()).toMatchObject({ room: { game: null } });
+	host.close();
+	guest.close();
+});
+
+it("automatically delegates to the next player, replaces an absent delegate and restores the original host", async () => {
+	const a = await enter("甲");
+	const b = await enter("乙", a.code);
+	await a.read();
+	const c = await enter("丙", a.code);
+	await a.read();
+	await b.read();
+	const sync = async () => {
+		const state = await a.read();
+		expect(await b.read()).toEqual(state);
+		expect(await c.read()).toEqual(state);
+		return state;
+	};
+	const begin = async () => {
+		a.send({ type: "select", game: "letter-wheel" });
+		await sync();
+		for (const seat of [b, c]) {
+			seat.send({ type: "ready", ready: true });
+			await sync();
+		}
+		a.send({ type: "start", language: "zh", filters: ["一般主題廣泛"], seconds: 10, rounds: 2 });
+		const state = await sync();
+		expect.assert(
+			state &&
+				typeof state === "object" &&
+				"room" in state &&
+				state.room &&
+				typeof state.room === "object" &&
+				"matchId" in state.room &&
+				typeof state.room.matchId === "string",
+		);
+		return state.room.matchId;
+	};
+	const matchId = await begin();
+	const end = { type: "endGame", matchId } satisfies Command;
+	b.send(end);
+	expect(await b.read()).toMatchObject({ type: "error" });
+	a.send({ type: "away", away: true });
+	expect(await sync()).toMatchObject({ room: { actingHost: b.id, host: a.id, matchId } });
+	const ids = [String(c.id), String(b.id), String(a.id)];
+	b.send({ type: "reorder", matchId, ids });
+	const reordered = await sync();
+	expect.assert(
+		reordered &&
+			typeof reordered === "object" &&
+			"room" in reordered &&
+			reordered.room &&
+			typeof reordered.room === "object" &&
+			"wheel" in reordered.room &&
+			reordered.room.wheel &&
+			typeof reordered.room.wheel === "object" &&
+			"scores" in reordered.room.wheel &&
+			reordered.room.wheel.scores &&
+			typeof reordered.room.wheel.scores === "object",
+	);
+	expect(Object.keys(reordered.room.wheel.scores)).toEqual(ids);
+	c.send(end);
+	expect(await c.read()).toMatchObject({ type: "error" });
+	b.send({ type: "away", away: true });
+	expect(await sync()).toMatchObject({ room: { actingHost: c.id, host: a.id } });
+	b.send({ type: "away", away: false });
+	expect(await sync()).toMatchObject({ room: { actingHost: c.id } });
+	a.send({ type: "away", away: false });
+	expect(await sync()).not.toHaveProperty("room.actingHost");
+	c.send(end);
+	expect(await c.read()).toMatchObject({ type: "error" });
+	a.send(end);
+	expect(await sync()).toMatchObject({ room: { game: "letter-wheel", host: a.id } });
+	const next = await begin();
+	expect(next).not.toBe(matchId);
+	a.send(end);
+	expect(await a.read()).toMatchObject({ type: "error" });
+	a.send({ type: "away", away: true });
+	expect(await sync()).toMatchObject({ room: { actingHost: b.id } });
+	b.send({ type: "endGame", matchId: next });
+	const lobby = await sync();
+	expect(lobby).toMatchObject({
+		room: {
+			game: "letter-wheel",
+			host: a.id,
+			players: [
+				{ online: true, ready: false },
+				{ online: true, ready: false },
+				{ online: true, ready: false },
+			],
+		},
+	});
+	expect(lobby).not.toHaveProperty("room.wheel");
+	expect(lobby).not.toHaveProperty("room.actingHost");
+	a.close();
+	b.close();
+	c.close();
 });

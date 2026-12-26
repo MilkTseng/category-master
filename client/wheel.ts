@@ -1,6 +1,7 @@
+import { fitEnglish, languagePicker, renderTopic } from "./languages";
 import { createTopicFilters } from "./topicFilters";
 import { avatar as makeAvatar } from "./avatar";
-import { revealMs, rows } from "../src/protocol";
+import { rows, keyboard } from "../src/protocol";
 import type { Snapshot, Answer, Wheel } from "../src/protocol";
 import { send } from "./connection";
 
@@ -37,7 +38,7 @@ for (const key of ["seconds", "rounds"]) {
 	refresh();
 }
 
-const language = get<HTMLSelectElement>("language");
+const language = languagePicker(get("language"));
 const topicFilters = createTopicFilters(get("filters"));
 function selectedFilters() {
 	return topicFilters.filter(({ box }) => box.checked && !box.disabled).map(({ box }) => box.value);
@@ -47,7 +48,7 @@ const seconds = get<HTMLInputElement>("seconds");
 const rounds = get<HTMLInputElement>("rounds");
 function summary() {
 	get("configSummary").textContent = [
-		language.value === "zh" ? "中文" : "英文",
+		language.summary(),
 		seconds.value + " 秒",
 		rounds.value + " 局",
 	].join(" · ");
@@ -82,7 +83,7 @@ function configure(room: Snapshot, online: boolean, count: number) {
 		return;
 	}
 	const update = () => {
-		const amounts = language.value === "zh" ? counts.zh : counts.en;
+		const amounts = counts[language.value];
 		for (const { box, label, breadth } of topicFilters) {
 			const empty = !amounts[box.value];
 			label.hidden = empty && breadth === "未分類";
@@ -132,7 +133,7 @@ get("start").onclick = () => {
 	send({
 		type: "start",
 		filters: selectedFilters(),
-		language: language.value === "zh" ? "zh" : "en",
+		language: language.value,
 		seconds: get<HTMLInputElement>("seconds").valueAsNumber,
 		rounds: get<HTMLInputElement>("rounds").valueAsNumber,
 	});
@@ -143,7 +144,7 @@ export function renderWheel(room: Snapshot, me: string, online: boolean) {
 		clearIntro();
 	}
 	const w = room.wheel;
-	const host = me === room.host;
+	const host = me === (room.actingHost ?? room.host);
 	const count = room.players.filter((p) => p.online).length;
 	const done = w?.phase === "finished";
 	const setup = host && !w && room.game === "letter-wheel";
@@ -194,7 +195,10 @@ export function renderWheel(room: Snapshot, me: string, online: boolean) {
 	}
 	get("round").textContent =
 		"第 " + w.round + " / " + w.rounds + " 局" + (spectator ? " · 觀戰中" : "");
-	get("topic").textContent = w.topic;
+	const topic = get("topic");
+	renderTopic(topic, w.topic, w.language);
+	fitEnglish(topic);
+	topic.dataset.lines = String(w.topic.split("\n").length);
 	if (done) {
 		const ranking = participants.sort((a, b) => w.scores[b] - w.scores[a]);
 		const winners = ranking.filter((id) => w.scores[id] === w.scores[ranking[0]]);
@@ -279,7 +283,7 @@ export function renderWheel(room: Snapshot, me: string, online: boolean) {
 	const letters = get("letters");
 	letters.hidden = !playing && !intro;
 
-	const groups = rows[w.language].map((group) => {
+	const groups = rows[keyboard(w.language)].map((group) => {
 		const row = document.createElement("div");
 		for (const letter of group) {
 			const b = document.createElement("button");
@@ -452,53 +456,37 @@ function clearIntro() {
 	get("intro").hidden = true;
 	get("topic").style.visibility = "";
 }
+window.addEventListener("resize", () => fitEnglish(get("topic")));
 function showIntro(w: Wheel, now: number) {
 	clearIntro();
 	const end = performance.now() + w.deadline - now;
 	const overlay = get("intro");
-	const count = get("countdown");
+
 	const reveal = get("reveal");
 	const topic = get("topic");
 	const shade = get("shade");
 	const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 	overlay.hidden = false;
 	topic.style.visibility = "hidden";
-	reveal.textContent = w.topic;
-	count.textContent = "";
+	renderTopic(reveal, w.topic, w.language);
+
 	function frame() {
 		const remaining = end - performance.now();
-		const before = remaining - revealMs;
-		count.hidden = before <= 0;
-		reveal.hidden = before > 0;
-		if (before > 0) {
-			shade.style.opacity = "1";
-			const value = before > 600 ? String(Math.ceil((before - 600) / 1000)) : "Go!";
-			if (count.textContent !== value) {
-				count.textContent = value;
-				if (!reduced) {
-					count.animate(
-						[
-							{ transform: "scale(.6) rotate(-8deg)" },
-							{ transform: "scale(1.1) rotate(3deg)", offset: 0.65 },
-							{ transform: "none" },
-						],
-						{ duration: 280 },
-					);
-				}
-			}
-		} else {
-			const box = topic.getBoundingClientRect();
-			const progress = Math.min(1, Math.max(0, remaining / 650));
-			const center = progress * progress * (3 - 2 * progress);
-			const size = Number.parseFloat(getComputedStyle(topic).fontSize);
-			const zoom = reduced ? 1 : center;
-			const width = box.width + (Math.min(innerWidth * 0.91, 780) - box.width) * zoom;
-			const y = box.top + box.height / 2;
-			reveal.style.top = y + (innerHeight / 2 - y) * zoom + "px";
-			reveal.style.width = width + "px";
-			reveal.style.fontSize = size + (Math.min(innerWidth * 0.135, 78) - size) * zoom + "px";
-			shade.style.opacity = String(center);
-		}
+		const box = topic.getBoundingClientRect();
+		const progress = Math.min(1, Math.max(0, remaining / 650));
+		const center = progress * progress * (3 - 2 * progress);
+		const size = Number.parseFloat(getComputedStyle(topic).fontSize);
+		const zoom = reduced ? 1 : center;
+		const width = box.width + (Math.min(innerWidth * 0.91, 780) - box.width) * zoom;
+		const y = box.top + box.height / 2;
+		reveal.style.top = y + (innerHeight / 2 - y) * zoom + "px";
+		reveal.style.width = width + "px";
+		reveal.style.fontSize =
+			size +
+			(Math.min(innerWidth * 0.135, 78) / Math.sqrt(w.topic.split("\n").length) - size) * zoom +
+			"px";
+		fitEnglish(reveal);
+		shade.style.opacity = String(center);
 		if (remaining > 0) {
 			introFrame = requestAnimationFrame(frame);
 		}

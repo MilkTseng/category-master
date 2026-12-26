@@ -2,10 +2,13 @@
 import json
 import re
 from pathlib import Path
+from opencc import OpenCC
 from openpyxl import load_workbook
 
 root = Path(__file__).resolve().parents[1]
 book = load_workbook(root / "主題.xlsx", read_only=True, data_only=True)
+converter = OpenCC("t2s")
+general_cn = json.loads((root / "scripts/general-cn.json").read_text(encoding="utf-8"))
 topics = []
 seen = set()
 for sheet in book:
@@ -34,7 +37,10 @@ for sheet in book:
                 or len(flags) != len(games) or not all(isinstance(flag, bool) for flag in flags)):
             raise ValueError(f"{sheet.title} 第 {i} 列請檢查重複題、語言、翻譯和勾選欄")
         seen.add((sheet.title, zh))
-        topics.append(dict(zh=zh, en=en or None, category=sheet.title,
+        cn = converter.convert(zh)
+        if sheet.title == "一般主題":
+            cn = general_cn.get(zh, cn)
+        topics.append(dict(zh=zh, cn=cn, en=en or None, category=sheet.title,
                            breadth=breadth, language=language,
                            games=[number for number, flag in zip(games, flags) if flag]))
 (root / "src/topics.json").write_text(json.dumps(topics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

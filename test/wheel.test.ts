@@ -1,7 +1,16 @@
 import { it, expect } from "vite-plus/test";
 import { alphabets, filters, countdownMs, revealMs } from "../src/protocol";
 import type { Settings, Wheel } from "../src/protocol";
-import { isWheelCommand, advance, start, play, tick, pool, removeSeat } from "../src/games/wheel";
+import {
+	isWheelCommand,
+	advance,
+	start,
+	play,
+	tick,
+	pool,
+	removeSeat,
+	syncWheelSeats,
+} from "../src/games/wheel";
 
 const settings: Settings = { language: "zh", filters, seconds: 10, rounds: 2 };
 function playingMatch(ids: Array<string>) {
@@ -153,4 +162,29 @@ it("combines only the checked topic categories", () => {
 	expect(new Set(group("一般主題廣泛", "一般主題特定"))).toEqual(new Set([...a, ...b]));
 	const cmd = { ...settings, type: "start", filters: [] };
 	expect(isWheelCommand(cmd)).toBe(false);
+});
+
+it("shows selected translations together and only includes translated English topics", () => {
+	const multi = { ...settings, language: "zh-cn-en" as const };
+	expect(isWheelCommand({ ...multi, type: "start" })).toBe(true);
+	expect(pool(multi)).toContain("動物\n动物\nanimals");
+	expect(pool(multi).every((t) => t.split("\n").length === 3)).toBe(true);
+	expect(pool({ ...settings, language: "cn" })).toContain("动物");
+	const invalid = { ...settings, type: "start", language: "" };
+	expect(isWheelCommand(invalid)).toBe(false);
+});
+
+it("passes over offline players and gives the next available player a full timer", () => {
+	const w = playingMatch(["a", "b", "c"]).board;
+	w.active = "b";
+	const stale = w.turn;
+	syncWheelSeats(w, new Set(["a", "c"]), 100);
+	expect(w.active).toBe("c");
+	expect(w.deadline).toBe(10_100);
+	expect(w.turn).not.toBe(stale);
+	syncWheelSeats(w, new Set(), 500);
+	expect(w.deadline).toBe(0);
+	syncWheelSeats(w, new Set(["b"]), 3000);
+	expect(w.active).toBe("b");
+	expect(w.deadline).toBe(13_000);
 });

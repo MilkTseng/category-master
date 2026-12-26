@@ -13,6 +13,9 @@
 		"test": "vp test",
 		"typecheck": "cf workers types && tsc -p client && vp check --no-fmt --no-lint"
 	},
+	"dependencies": {
+		"qrcode-generator": "^2.0.4"
+	},
 	"devDependencies": {
 		"@cloudflare/oxlint-config": "0.3.0",
 		"@cloudflare/vite-plugin": "^2.0.0",

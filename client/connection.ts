@@ -35,13 +35,13 @@ channel?.addEventListener("message", ({ data }) => {
 	}
 });
 
-export async function saved(): Promise<Session | null> {
+export async function saved(invite?: string): Promise<Session | null> {
 	const tab = readSession(sessionStorage);
-	if (tab) {
+	if (tab && (!invite || tab.code === invite)) {
 		return tab;
 	}
 	const last = readSession(localStorage);
-	if (!last) {
+	if (!last || (invite && last.code !== invite)) {
 		return null;
 	}
 	if (channel) {

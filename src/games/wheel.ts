@@ -1,5 +1,6 @@
 import { topicGameIds } from "./registry";
-import topics from "../topics.json";
+import { topicPool, countsFor } from "./topics";
+import { isLanguage, keyboard } from "../protocol";
 import { alphabets, filters, countdownMs, revealMs } from "../protocol";
 import type { Wheel, WheelCommand, Settings } from "../protocol";
 
@@ -8,7 +9,7 @@ export function isWheelCommand(c: object & { type: unknown }): c is WheelCommand
 	if (c.type === "start") {
 		return (
 			"language" in c &&
-			(c.language === "zh" || c.language === "en") &&
+			isLanguage(c.language) &&
 			"filters" in c &&
 			Array.isArray(c.filters) &&
 			c.filters.length > 0 &&
@@ -45,25 +46,9 @@ export function isWheelCommand(c: object & { type: unknown }): c is WheelCommand
 	}
 	return c.type === "cancelChallenge" || c.type === "challenge" || c.type === "next";
 }
-export function pool(s: Pick<Settings, "language" | "filters">) {
-	return [
-		...new Set(
-			topics
-				.filter(
-					(t) =>
-						t.games.includes(topicGameIds["letter-wheel"]) &&
-						s.filters.includes(t.category + (t.breadth?.replace(/^[123]\s*/, "") || "未分類")) &&
-						(s.language === "zh" || t.language === "中英皆可"),
-				)
-				.map((t) => t[s.language])
-				.filter((t): t is string => !!t),
-		),
-	];
-}
-function counts(language: Settings["language"]) {
-	return Object.fromEntries(filters.map((key) => [key, pool({ language, filters: [key] }).length]));
-}
-export const topicCounts = { zh: counts("zh"), en: counts("en") };
+export const pool = topicPool(topicGameIds["letter-wheel"]);
+export const topicCounts = countsFor(pool);
+
 export function start(s: Settings, ids: Array<string>, now: number): Match {
 	const choices = pool(s);
 	const deck: Array<string> = [];
@@ -109,7 +94,7 @@ function finishRound(w: Wheel, now: number, failed?: string) {
 	transition(w, "break", now, failed || w.round === w.rounds ? 0 : 4000);
 }
 function full(w: Wheel) {
-	return w.answers.length === alphabets[w.language].length;
+	return w.answers.length === alphabets[keyboard(w.language)].length;
 }
 function resolve(w: Wheel, now: number, cancelled = false) {
 	const last = w.answers.at(-1);
@@ -211,7 +196,10 @@ export function play(
 		if (w.phase !== "play" || w.active !== id) {
 			return "還沒輪到你";
 		}
-		if (!alphabets[w.language].includes(c.letter) || w.answers.some((a) => a.letter === c.letter)) {
+		if (
+			!alphabets[keyboard(w.language)].includes(c.letter) ||
+			w.answers.some((a) => a.letter === c.letter)
+		) {
 			return "請選擇可用的符號";
 		}
 		w.answers.push({
@@ -269,5 +257,29 @@ export function removeSeat(w: Wheel, id: string, now: number) {
 	}
 	if (w.phase === "vote") {
 		resolve(w, now, w.answers.at(-1)?.id === id);
+	}
+}
+
+export function syncWheelSeats(w: Wheel, online: ReadonlySet<string>, now: number) {
+	if (w.phase !== "play" && w.phase !== "intro") {
+		return;
+	}
+	const ids = Object.keys(w.scores);
+	const index = ids.indexOf(w.active);
+	for (let step = 0; step < ids.length; step++) {
+		const id = ids[(index + step) % ids.length];
+		if (!online.has(id)) {
+			continue;
+		}
+		if (w.active !== id || !w.deadline) {
+			w.active = id;
+			if (w.phase === "play") {
+				transition(w, "play", now, w.seconds * 1000);
+			}
+		}
+		return;
+	}
+	if (w.phase === "play" && w.deadline) {
+		transition(w, "play", now, 0);
 	}
 }

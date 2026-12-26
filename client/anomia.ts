@@ -1,6 +1,8 @@
+import { renderPlayerOrder } from "./playerOrder";
+import { fitEnglish, languagePicker, renderTopic } from "./languages";
 import { createTopicFilters } from "./topicFilters";
 import { avatar as makeAvatar } from "./avatar";
-import { anomiaQuestionCounts, avatars } from "../src/protocol";
+import { anomiaQuestionCounts } from "../src/protocol";
 import type { Anomia, AnomiaCard, Snapshot } from "../src/protocol";
 import { send } from "./connection";
 
@@ -12,9 +14,16 @@ function get<T extends HTMLElement = HTMLElement>(id: string) {
 	return element;
 }
 
+const dealMs = 420;
+const growMs = 1000;
+get("anomiaGame").style.setProperty("--deal-time", dealMs + "ms");
+get("anomiaGame").style.setProperty("--grow-time", growMs + "ms");
+let finishingTurn = "";
+let completedTurn = "";
+let previousActive: string | undefined;
 let lastDuel = "";
 let visibleDuel = "";
-let duelTimer: ReturnType<typeof setTimeout> | undefined;
+
 let lastTouchTapAt = 0;
 let lastTouchDrawAt = 0;
 let previousTableCardSignature: string | undefined;
@@ -22,8 +31,10 @@ let previousTableDrawCount: number | undefined;
 let previousTablePhase: Anomia["phase"] | undefined;
 let previousTableScore: number | undefined;
 const settings = get<HTMLFormElement>("anomiaSettings");
-const language = get<HTMLSelectElement>("anomiaLanguage");
-const mode = get<HTMLSelectElement>("anomiaMode");
+const language = languagePicker(get("anomiaLanguage"));
+function selectedMode() {
+	return get<HTMLInputElement>("tableMode").checked ? "table" : "online";
+}
 const questions = get<HTMLInputElement>("anomiaQuestions");
 const wildcards = get<HTMLInputElement>("anomiaWildcards");
 const dialog = get<HTMLDialogElement>("anomiaSettingsDialog");
@@ -47,6 +58,10 @@ function updateQuestionSlider() {
 	const label = questions.value + " 題";
 	get<HTMLOutputElement>("anomiaQuestionsValue").value = label;
 	questions.setAttribute("aria-valuetext", label);
+	const count = questions.valueAsNumber;
+	const cards = count + (wildcards.checked ? Math.round(count * 0.1) : 0);
+	get("anomiaDuration").textContent =
+		`預估時間約 ${Math.round((cards * 5) / 60)}～${Math.ceil((cards * 8) / 60)} 分鐘`;
 }
 
 function updatePlayerOrder(room: Snapshot) {
@@ -56,112 +71,8 @@ function updatePlayerOrder(room: Snapshot) {
 		...ids.filter((id) => !playerOrder.includes(id)),
 	];
 	const order = get("anomiaPlayerOrder");
-	order.hidden = mode.value !== "table";
-	const members = new Map(room.players.map((player) => [player.id, player]));
-	get("anomiaPlayerOrderList").replaceChildren(
-		...playerOrder.map((id, index) => {
-			const member = members.get(id);
-			const item = document.createElement("li");
-			item.dataset.playerId = id;
-			const name = document.createElement("span");
-			name.textContent = member?.name ?? "玩家";
-			const move = (to: number) => {
-				const [moved] = playerOrder.splice(index, 1);
-				playerOrder.splice(to, 0, moved);
-				updatePlayerOrder(room);
-			};
-			const handle = document.createElement("button");
-			let dragOffsetX = 0;
-			let dragOffsetY = 0;
-			let placeholder: HTMLLIElement | undefined;
-			const clearDrag = () => {
-				item.classList.remove("dragging");
-				item.removeAttribute("style");
-				placeholder?.remove();
-				placeholder = undefined;
-				for (const row of get("anomiaPlayerOrderList").querySelectorAll("li")) {
-					row.classList.remove("drop-target");
-				}
-			};
-			handle.type = "button";
-			handle.className = "anomia-drag-handle";
-			handle.setAttribute(
-				"aria-label",
-				`拖曳 ${member?.name ?? "玩家"} 調整順序，也可用方向鍵移動`,
-			);
-			handle.onkeydown = (event) => {
-				if (event.key === "ArrowUp" && index > 0) {
-					event.preventDefault();
-					move(index - 1);
-				} else if (event.key === "ArrowDown" && index < playerOrder.length - 1) {
-					event.preventDefault();
-					move(index + 1);
-				}
-			};
-			handle.onpointerdown = (event) => {
-				if (event.pointerType === "mouse" && event.button !== 0) {
-					return;
-				}
-				event.preventDefault();
-				const bounds = item.getBoundingClientRect();
-				dragOffsetX = event.clientX - bounds.left;
-				dragOffsetY = event.clientY - bounds.top;
-				placeholder = document.createElement("li");
-				placeholder.className = "anomia-player-order-placeholder";
-				placeholder.style.height = `${bounds.height}px`;
-				item.before(placeholder);
-				item.classList.add("dragging");
-				item.style.position = "fixed";
-				item.style.left = `${bounds.left}px`;
-				item.style.top = `${bounds.top}px`;
-				item.style.width = `${bounds.width}px`;
-				item.style.height = `${bounds.height}px`;
-				item.style.zIndex = "10";
-				item.style.pointerEvents = "none";
-				handle.setPointerCapture(event.pointerId);
-			};
-			handle.onpointermove = (event) => {
-				if (!handle.hasPointerCapture(event.pointerId)) {
-					return;
-				}
-				item.style.left = `${event.clientX - dragOffsetX}px`;
-				item.style.top = `${event.clientY - dragOffsetY}px`;
-				for (const row of get("anomiaPlayerOrderList").querySelectorAll("li")) {
-					row.classList.remove("drop-target");
-				}
-				const target = document
-					.elementFromPoint(event.clientX, event.clientY)
-					?.closest<HTMLLIElement>("#anomiaPlayerOrderList li[data-player-id]");
-				if (target && target !== item) {
-					target.classList.add("drop-target");
-				}
-			};
-			handle.onpointerup = (event) => {
-				const target = document
-					.elementFromPoint(event.clientX, event.clientY)
-					?.closest<HTMLLIElement>("#anomiaPlayerOrderList li[data-player-id]");
-				const targetIndex = target ? playerOrder.indexOf(target.dataset.playerId ?? "") : -1;
-				const bounds = target?.getBoundingClientRect();
-				const afterTarget = !!bounds && event.clientY > bounds.top + bounds.height / 2;
-				clearDrag();
-				if (!target || target === item) {
-					return;
-				}
-				let nextIndex = targetIndex + Number(afterTarget);
-				if (index < nextIndex) {
-					nextIndex--;
-				}
-				if (nextIndex !== index && nextIndex >= 0) {
-					move(nextIndex);
-				}
-			};
-			handle.onpointercancel = () => {
-				clearDrag();
-			};
-			item.append(name, handle);
-			return item;
-		}),
-	);
+	order.hidden = selectedMode() !== "table";
+	renderPlayerOrder(room, playerOrder, get("anomiaPlayerOrderList"), dialog);
 }
 
 function updateSettings(room: Snapshot, online: boolean, host: boolean) {
@@ -172,7 +83,7 @@ function updateSettings(room: Snapshot, online: boolean, host: boolean) {
 		start.disabled = true;
 		return;
 	}
-	const amounts = language.value === "zh" ? counts.zh : counts.en;
+	const amounts = counts[language.value];
 	for (const { box, label, breadth } of topicFilters) {
 		const empty = !amounts[box.value];
 		if (empty && !box.disabled) {
@@ -204,8 +115,8 @@ function updateSettings(room: Snapshot, online: boolean, host: boolean) {
 				? `等待 ${pending} 位玩家準備`
 				: "開始遊戲";
 	get("anomiaConfigSummary").textContent = [
-		mode.value === "table" ? "桌上玩" : "線上玩",
-		language.value === "zh" ? "繁中" : "English",
+		selectedMode() === "table" ? "桌上玩" : "線上玩",
+		language.summary(),
 		questions.value + " 題",
 		wildcards.checked ? "含變色牌" : "無變色牌",
 	].join(" · ");
@@ -221,7 +132,7 @@ const cancelSettings = () => {
 	const saved = savedSettings;
 	if (saved) {
 		language.value = saved.language;
-		mode.value = saved.mode;
+		get<HTMLInputElement>(saved.mode === "table" ? "tableMode" : "onlineMode").checked = true;
 		playerOrder = [...saved.playerOrder];
 		questions.value = saved.questions;
 		wildcards.checked = saved.wildcards;
@@ -252,7 +163,7 @@ let setupHost = false;
 get("anomiaOpenSettings").addEventListener("click", () => {
 	savedSettings = {
 		language: language.value,
-		mode: mode.value,
+		mode: selectedMode(),
 		playerOrder: [...playerOrder],
 		questions: questions.value,
 		wildcards: wildcards.checked,
@@ -283,18 +194,102 @@ function setTableMode(enabled: boolean) {
 }
 
 const symbolStyles = [
-	{ color: "#ff8fa3", colorName: "粉紅色", shape: "circle", name: "圓形" },
-	{ color: "#ffb366", colorName: "橘色", shape: "triangle", name: "三角形" },
-	{ color: "#ffe066", colorName: "黃色", shape: "square", name: "正方形" },
-	{ color: "#a7d676", colorName: "草綠色", shape: "diamond", name: "菱形" },
-	{ color: "#72d6a0", colorName: "薄荷綠", shape: "pentagon", name: "五邊形" },
-	{ color: "#70d6d0", colorName: "青綠色", shape: "hexagon", name: "六邊形" },
-	{ color: "#77bde8", colorName: "天藍色", shape: "heptagon", name: "七邊形" },
-	{ color: "#9aa9ff", colorName: "藍紫色", shape: "octagon", name: "八邊形" },
-	{ color: "#b19cff", colorName: "紫色", shape: "star", name: "星形" },
-	{ color: "#e99bd2", colorName: "粉紫色", shape: "parallelogram", name: "平行四邊形" },
-	{ color: "#d5a77d", colorName: "棕色", shape: "cross", name: "十字形" },
-	{ color: "#adb5bd", colorName: "灰色", shape: "chevron", name: "箭頭形" },
+	{
+		color: "#ff8fa3",
+		colorName: "粉紅色",
+		outline: "M0 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0Z",
+		face: "smile",
+		pose: "translate(50 50) scale(1)",
+		name: "圓形",
+	},
+	{
+		color: "#ffb366",
+		colorName: "橘色",
+		outline: "M50 0 100 100 0 100Z",
+		face: "happy",
+		pose: "translate(50 69) scale(0.94)",
+		name: "三角形",
+	},
+	{
+		color: "#ffe066",
+		colorName: "黃色",
+		outline: "M0 0 100 0 100 100 0 100Z",
+		face: "sleepy",
+		pose: "translate(50 50) scale(1)",
+		name: "正方形",
+	},
+	{
+		color: "#a7d676",
+		colorName: "草綠色",
+		outline: "M50 0 100 50 50 100 0 50Z",
+		face: "cat",
+		pose: "translate(50 50) scale(1)",
+		name: "菱形",
+	},
+	{
+		color: "#72d6a0",
+		colorName: "薄荷綠",
+		outline: "M50 0 100 38 81 100 19 100 0 38Z",
+		face: "laugh",
+		pose: "translate(50 55) scale(1)",
+		name: "五邊形",
+	},
+	{
+		color: "#70d6d0",
+		colorName: "青綠色",
+		outline: "M25 0 75 0 100 50 75 100 25 100 0 50Z",
+		face: "wink",
+		pose: "translate(50 50) scale(1)",
+		name: "六邊形",
+	},
+	{
+		color: "#77bde8",
+		colorName: "天藍色",
+		outline: "M0 100V50a50 50 0 0 1 100 0v50Z",
+		face: "wide",
+		pose: "translate(50 52) scale(1)",
+		name: "指甲形",
+	},
+	{
+		color: "#9aa9ff",
+		colorName: "藍紫色",
+		outline: "M30 0 70 0 100 30 100 70 70 100 30 100 0 70 0 30Z",
+		face: "nervous",
+		pose: "translate(50 50) scale(1)",
+		name: "八邊形",
+	},
+	{
+		color: "#b19cff",
+		colorName: "紫色",
+		outline: "M50 0 62 35 100 35 69 57 80 100 50 72 20 100 31 57 0 35 38 35Z",
+		face: "smile",
+		pose: "translate(50 50) scale(0.72)",
+		name: "星形",
+	},
+	{
+		color: "#e99bd2",
+		colorName: "粉紫色",
+		outline: "M25 0 100 0 75 100 0 100Z",
+		face: "happy",
+		pose: "translate(50 50) scale(1)",
+		name: "平行四邊形",
+	},
+	{
+		color: "#d5a77d",
+		colorName: "棕色",
+		outline: "M35 0 65 0 65 35 100 35 100 65 65 65 65 100 35 100 35 65 0 65 1 35 35 35Z",
+		face: "sleepy",
+		pose: "translate(50 50) scale(1)",
+		name: "十字形",
+	},
+	{
+		color: "#adb5bd",
+		colorName: "灰色",
+		outline: "M1 12 51 12 99 50 51 88 1 88 49 50Z",
+		face: "cat",
+		pose: "translate(67 50) scale(0.65)",
+		name: "箭頭形",
+	},
 ] as const;
 
 function cardView(card: AnomiaCard | null, featured = false, emptyText = "目前無牌") {
@@ -310,26 +305,105 @@ function cardView(card: AnomiaCard | null, featured = false, emptyText = "目前
 	}
 	const symbols = document.createElement("div");
 	symbols.className = "anomia-symbols";
-	for (const symbol of card.symbols) {
-		const style = symbolStyles[symbol];
-		const token = document.createElement("span");
-		token.className = "anomia-symbol";
-		token.dataset.shape = style.shape;
-		token.style.setProperty("--symbol-color", style.color);
-		token.setAttribute("role", "img");
-		token.setAttribute("aria-label", `${style.colorName}，${style.name}`);
-		const face = makeAvatar(symbol % avatars.length);
-		face.removeAttribute("role");
-		face.removeAttribute("aria-label");
-		face.setAttribute("aria-hidden", "true");
-		token.append(face);
-		symbols.append(token);
+	symbols.append(...card.symbols.map(symbolView));
+	if (card.wild) {
+		symbols.firstElementChild?.after("=");
 	}
 	cardElement.append(symbols);
 	const topic = document.createElement("strong");
-	topic.textContent = card.wild ? "變色牌" : (card.topic ?? "");
+	topic.classList.toggle("multilingual", !!card.topic?.includes("\n"));
+	renderTopic(topic, card.wild ? "變色牌" : (card.topic ?? ""), setupRoom?.anomia?.language);
 	cardElement.append(topic);
 	return cardElement;
+}
+
+// Each face is centered at the origin in the same coordinate system as its outline.
+const dots = "M-18 -5v1M18 -5v1";
+const smile = "M-8 3Q0 15 8 3";
+const expressions = {
+	smile: dots + smile,
+	happy: "M-23 -3q5 -9 10 0M13 -3q5 -9 10 0" + smile,
+	sleepy: "M-23 -4h10M13 -4h10" + smile,
+	cat: dots + "M-10 3q5 11 10 0q5 11 10 0",
+	laugh: "M-18 -9v8M18 -9v8M-10 2Q0 20 10 2Z",
+	wink: "M-18 -9v8M21 -10l-10 5 10 5" + smile,
+	wide: "M-24 -4a6 6 0 1 0 12 0a6 6 0 1 0-12 0M12 -4a6 6 0 1 0 12 0a6 6 0 1 0-12 0" + smile,
+	nervous: dots + "M-10 6q2.5 -6 5 0t5 0t5 0t5 0",
+};
+
+function symbolView(symbol: number) {
+	const style = symbolStyles[symbol];
+	const ns = "http://www.w3.org/2000/svg";
+	const token = document.createElementNS(ns, "svg");
+	token.classList.add("anomia-symbol");
+	token.setAttribute("viewBox", "0 0 100 100");
+	token.setAttribute("role", "img");
+	token.setAttribute("aria-label", `${style.colorName}，${style.name}`);
+	const outline = document.createElementNS(ns, "path");
+	outline.setAttribute("d", style.outline);
+	outline.setAttribute("fill", style.color);
+	const face = document.createElementNS(ns, "path");
+	face.setAttribute("d", expressions[style.face]);
+	face.setAttribute("transform", style.pose);
+	face.setAttribute("fill", style.face === "laugh" ? "white" : "none");
+	face.setAttribute("stroke", "currentColor");
+	face.setAttribute("stroke-width", "4.5");
+	face.setAttribute("stroke-linecap", "round");
+	face.setAttribute("stroke-linejoin", "round");
+	token.append(outline, face);
+	return token;
+}
+
+let pendingBanner = "";
+function renderWildBanner(id: string, pair: [number, number] | undefined) {
+	const banner = get(id);
+	const key = pair?.join("-") ?? "";
+	banner.hidden = false;
+	banner.style.visibility = pair ? "visible" : "hidden";
+	if (banner.dataset.pair === key) {
+		return;
+	}
+	banner.dataset.pair = key;
+	const previous = banner.querySelector<HTMLElement>(".wild-pair:not(.outgoing)");
+	banner.replaceChildren();
+	if (!pair) {
+		return;
+	}
+	const row = document.createElement("div");
+	row.className = "wild-pair";
+	const label = document.createElement("strong");
+	label.textContent = "目前變色牌";
+	const symbols = document.createElement("div");
+	symbols.className = "anomia-wild-symbols";
+	symbols.append(symbolView(pair[0]), "=", symbolView(pair[1]));
+	row.append(label, symbols);
+	banner.append(row);
+	if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		return;
+	}
+	const exitMs = 180;
+	if (previous) {
+		previous.getAnimations().forEach((animation) => animation.cancel());
+		previous.classList.add("outgoing");
+		previous.setAttribute("aria-hidden", "true");
+		banner.append(previous);
+		const exit = previous.animate(
+			[
+				{ transform: "translateY(0)", opacity: 1 },
+				{ transform: "translateY(-110%)", opacity: 0 },
+			],
+			{ duration: exitMs, easing: "ease-in", fill: "forwards" },
+		);
+		exit.onfinish = () => previous.remove();
+	}
+	row.animate(
+		[
+			{ transform: "translateY(-110%)", opacity: 0 },
+			{ transform: "translateY(3px)", opacity: 1, offset: 0.78 },
+			{ transform: "translateY(0)", opacity: 1 },
+		],
+		{ delay: previous ? exitMs : 0, duration: 320, easing: "ease-out", fill: "backwards" },
+	);
 }
 
 function drawRanking(
@@ -366,11 +440,10 @@ function drawRanking(
 }
 
 function emptyCardPrompt(a: Anomia, me: string, activeName: string, cardsOnTop: number) {
-	const activeIndex = a.players.findIndex((player) => player.id === a.active);
-	if (cardsOnTop === 0 && activeIndex === 0) {
+	if (cardsOnTop === 0) {
 		return a.active === me ? "從你開始翻牌" : `從${activeName}開始`;
 	}
-	if (cardsOnTop === 1 && activeIndex === 1) {
+	if (cardsOnTop === 1) {
 		return a.active === me ? "換你翻牌" : `換${activeName}翻牌`;
 	}
 	return "目前無牌";
@@ -379,6 +452,10 @@ function emptyCardPrompt(a: Anomia, me: string, activeName: string, cardsOnTop: 
 export function renderAnomia(room: Snapshot, me: string, online: boolean) {
 	const root = get("anomia");
 	root.hidden = room.game !== "word-turn";
+	if (!room.anomia) {
+		finishingTurn = completedTurn = lastDuel = visibleDuel = pendingBanner = "";
+		previousActive = undefined;
+	}
 	if (room.game !== "word-turn") {
 		setTableMode(false);
 		return;
@@ -395,6 +472,8 @@ export function renderAnomia(room: Snapshot, me: string, online: boolean) {
 	game.hidden = !match;
 	get("anomiaHost").hidden = !host;
 	get<HTMLButtonElement>("anomiaOpenSettings").disabled = !online;
+	const tableLeave = get<HTMLButtonElement>("anomiaTableLeave");
+	tableLeave.hidden = match?.phase === "finished";
 	const prepared = !!room.players.find((player) => player.id === me)?.ready;
 	const ready = get<HTMLButtonElement>("anomiaReady");
 	ready.hidden = host || !!match;
@@ -404,12 +483,6 @@ export function renderAnomia(room: Snapshot, me: string, online: boolean) {
 	ready.onclick = () => send({ type: "ready", ready: !prepared });
 
 	if (!match) {
-		if (duelTimer) {
-			clearTimeout(duelTimer);
-			duelTimer = undefined;
-		}
-		lastDuel = "";
-		visibleDuel = "";
 		previousTableCardSignature = undefined;
 		previousTableDrawCount = undefined;
 		previousTablePhase = undefined;
@@ -440,12 +513,12 @@ export function renderAnomia(room: Snapshot, me: string, online: boolean) {
 		start.onclick = () => {
 			send({
 				type: "anomiaStart",
-				mode: mode.value === "table" ? "table" : "online",
+				mode: selectedMode(),
 				playerOrder:
-					mode.value === "table"
+					selectedMode() === "table"
 						? [...playerOrder]
 						: (setupRoom?.players.map((player) => player.id) ?? []),
-				language: language.value === "en" ? "en" : "zh",
+				language: language.value,
 				filters: selectedFilters(),
 				questions: questions.valueAsNumber,
 				wildcards: wildcards.checked,
@@ -461,56 +534,58 @@ export function renderAnomia(room: Snapshot, me: string, online: boolean) {
 	renderBoard(match, room, me, online);
 }
 
+function displayedCard(a: Anomia, me: string) {
+	if (a.pendingWild && a.active === me && !a.duel?.includes(me)) {
+		return a.pendingWild;
+	}
+	return a.players.find((p) => p.id === me)?.top ?? null;
+}
 function renderBoard(a: Anomia, room: Snapshot, me: string, online: boolean) {
 	setTableMode(a.mode === "table");
 	const players = a.players;
-	const mine = players.find((player) => player.id === me);
+
 	const activeName = room.players.find((player) => player.id === a.active)?.name ?? "玩家";
-	const cardsOnTop = players.filter((player) => player.top !== null).length;
+	const cardsOnTop =
+		players.filter((player) => player.top !== null).length + Number(!!a.pendingWild);
 	const emptyPrompt = emptyCardPrompt(a, me, activeName, cardsOnTop);
+	const finished = a.phase === "finished";
+	const pair = finished ? undefined : a.wildPair;
+
+	const dealt = previousTableDrawCount !== undefined && a.drawCount < previousTableDrawCount;
+	const drawer = dealt ? previousActive : undefined;
+	previousActive = a.active;
+	const wasDuel = previousTablePhase === "duel";
 	const duelIds: Array<string> = a.duel ? [...a.duel] : [];
-	const duelKey = [...duelIds].sort().join(":") + (duelIds.length ? ":" + a.turn : "");
-	if (duelKey !== lastDuel) {
-		if (duelTimer) {
-			clearTimeout(duelTimer);
-			duelTimer = undefined;
-		}
+	const duelKey = a.tiebreak
+		? ""
+		: [...duelIds].sort().join(":") + (duelIds.length ? ":" + a.turn : "");
+	const newDuel = duelKey !== lastDuel;
+	if (newDuel) {
 		lastDuel = duelKey;
 		visibleDuel = "";
-		if (duelKey) {
-			duelTimer = setTimeout(() => {
-				if (lastDuel !== duelKey) {
-					return;
-				}
-				visibleDuel = duelKey;
-				if (duelIds.includes(me)) {
-					navigator.vibrate?.([180, 60, 180]);
-				}
-				renderBoard(a, room, me, online);
-			}, 1000);
-		}
 	}
-	const clashVisible = !!duelKey && visibleDuel === duelKey;
+	const clashVisible = !!a.tiebreak || (!!duelKey && visibleDuel === duelKey);
 
-	get("anomiaTurn").textContent =
-		a.phase === "finished"
+	get("anomiaTurn").textContent = a.tiebreak
+		? "平手加賽"
+		: a.phase === "finished"
 			? "中央牌堆已抽完"
 			: a.phase === "duel"
 				? a.chain
 					? "連鎖中！請口頭搶答"
 					: "對決進行中，請口頭搶答"
-				: cardsOnTop === 0 && a.players.findIndex((player) => player.id === a.active) === 0
+				: cardsOnTop === 0
 					? a.active === me
 						? "從你開始翻牌"
 						: `從${activeName}開始`
-					: cardsOnTop === 1 && a.players.findIndex((player) => player.id === a.active) === 1
+					: cardsOnTop === 1
 						? a.active === me
 							? "換你翻牌"
 							: `換${activeName}翻牌`
 						: a.active === me
 							? "輪到你翻牌"
 							: `等待 ${activeName} 翻牌`;
-	get("anomiaOwnCard").replaceChildren(cardView(mine?.top ?? null, true, emptyPrompt));
+	get("anomiaOwnCard").replaceChildren(cardView(displayedCard(a, me), true, emptyPrompt));
 	const draw = get<HTMLButtonElement>("anomiaDraw");
 	draw.hidden = a.phase !== "play";
 	draw.disabled = !online || a.phase !== "play" || a.active !== me;
@@ -546,6 +621,10 @@ function renderBoard(a: Anomia, room: Snapshot, me: string, online: boolean) {
 	const duel = get("anomiaDuel");
 	duel.hidden = a.phase !== "duel";
 	duel.classList.toggle("cascade", !!a.chain);
+	get("anomiaDuelTitle").textContent = a.tiebreak
+		? "兩人搶答同一題，先答對的人獲勝！"
+		: "撞圖對決！口頭搶答後，由一方確認勝負。";
+	renderTiebreak(get("anomiaOnlineTie"), a, me, online);
 	const outcomes = get("anomiaOutcomes");
 	outcomes.replaceChildren();
 	if (a.duel) {
@@ -553,19 +632,18 @@ function renderBoard(a: Anomia, room: Snapshot, me: string, online: boolean) {
 		const first = room.players.find((player) => player.id === firstId)?.name ?? "玩家";
 		const second = room.players.find((player) => player.id === secondId)?.name ?? "玩家";
 		if (a.duel.includes(me)) {
-			const opponent = a.duel[0] === me ? a.duel[1] : a.duel[0];
-			for (const [label, winner] of [
-				["我贏了", me],
-				["我輸了", opponent],
-			]) {
-				const button = document.createElement("button");
-				button.textContent = label;
-				button.disabled = !online;
-				button.hidden = !clashVisible;
-				button.onclick = () => confirmOutcome(a, me, winner);
-				outcomes.append(button);
-			}
-		} else {
+			const button = document.createElement("button");
+			button.textContent = "我贏了";
+			button.disabled = !online || (!!a.tiebreak && !a.tiebreak.revealed);
+			button.hidden = !clashVisible;
+			button.onclick = () => confirmOutcome(a, me);
+			const tie = document.createElement("button");
+			tie.textContent = "平手";
+			tie.hidden = !clashVisible;
+			tie.disabled = button.disabled;
+			tie.onclick = () => confirmTie(a);
+			outcomes.append(tie, button);
+		} else if (!a.tiebreak || a.tiebreak.revealed) {
 			const waiting = document.createElement("p");
 			waiting.textContent = `等待 ${first} 與 ${second} 判定勝負。`;
 			outcomes.append(waiting);
@@ -601,10 +679,14 @@ function renderBoard(a: Anomia, room: Snapshot, me: string, online: boolean) {
 			return panel;
 		}),
 	);
+	if (a.mode === "online") {
+		fitEnglish(get("anomiaOwnCard"));
+		fitEnglish(get("anomiaPlayers"));
+	}
 	const results = get("anomiaResults");
-	results.hidden = a.phase !== "finished";
+	results.hidden = !finished || completedTurn !== a.turn;
 	const tableResults = get("anomiaTableResults");
-	tableResults.hidden = a.mode !== "table" || a.phase !== "finished";
+	tableResults.hidden = a.mode !== "table" || results.hidden;
 	if (a.phase === "finished") {
 		drawRanking(a, room, me);
 		if (a.mode === "table") {
@@ -612,20 +694,133 @@ function renderBoard(a: Anomia, room: Snapshot, me: string, online: boolean) {
 		}
 	}
 	renderTable(a, me, online, clashVisible, emptyPrompt);
+	const updateBanner = () => {
+		pendingBanner = "";
+		renderWildBanner("anomiaWildBanner", pair);
+		renderWildBanner("anomiaTableWildBanner", pair);
+	};
+	if (
+		dealt &&
+		a.pendingWild &&
+		a.mode === "table" &&
+		!matchMedia("(prefers-reduced-motion: reduce)").matches
+	) {
+		pendingBanner = a.turn;
+		const animation = get("anomiaTableCard").querySelector(".anomia-deal-in")?.getAnimations()[0];
+		void (animation?.finished ?? delay(dealMs))
+			.catch(() => {})
+			.then(() => {
+				if (pendingBanner === a.turn) {
+					updateBanner();
+				}
+			});
+	} else if (pendingBanner !== a.turn) {
+		updateBanner();
+	}
+	if (a.mode === "online" && drawer && !a.pendingWild) {
+		const panel = get("anomiaPlayers").children[players.findIndex((p) => p.id === drawer)];
+		panel?.querySelector(".anomia-symbols")?.classList.add("anomia-grow");
+		if (drawer === me) {
+			get("anomiaOwnCard").querySelector(".anomia-symbols")?.classList.add("anomia-grow");
+		}
+	}
+	if (newDuel && duelKey) {
+		void afterCardAnimations(growMs + (dealt && a.mode === "table" ? dealMs : 0)).then(() => {
+			if (lastDuel !== duelKey || setupRoom?.anomia?.turn !== a.turn) {
+				return;
+			}
+			visibleDuel = duelKey;
+			if (duelIds.includes(me)) {
+				navigator.vibrate?.([65, 38, 65, 38, 65]);
+			}
+			renderBoard(setupRoom.anomia, setupRoom, me, setupOnline);
+		});
+	}
+	if (finished && finishingTurn !== a.turn) {
+		finishingTurn = a.turn;
+		const minimum = dealt
+			? growMs + (a.mode === "table" ? dealMs : 0)
+			: wasDuel && a.mode === "table"
+				? 720
+				: 0;
+		void finishAfterAnimations(a.turn, minimum);
+	}
 }
 
-function confirmOutcome(a: Anomia, me: string, winner: string) {
-	if (window.confirm(winner === me ? "確定你贏了嗎？" : "確定你輸了嗎？")) {
-		send({ type: "anomiaResult", turn: a.turn, winner });
+function delay(ms: number) {
+	return new Promise<void>((resolve) => {
+		setTimeout(resolve, ms);
+	});
+}
+
+async function afterCardAnimations(minimum: number) {
+	const animations = get("anomiaGame").getAnimations({ subtree: true });
+	await Promise.allSettled([...animations.map((animation) => animation.finished), delay(minimum)]);
+}
+
+async function finishAfterAnimations(turn: string, minimum: number) {
+	await afterCardAnimations(minimum);
+	await delay(1000);
+	if (finishingTurn !== turn || setupRoom?.anomia?.turn !== turn) {
+		return;
+	}
+	completedTurn = turn;
+	const table = setupRoom.anomia.mode === "table";
+	get("anomiaTableCard").hidden = true;
+	get("anomiaTableControls").hidden = true;
+	get("anomiaResults").hidden = table;
+	get("anomiaTableResults").hidden = !table;
+}
+
+function confirmTie(a: Anomia) {
+	if (window.confirm("確定平手，進入加賽嗎？")) {
+		send({ type: "anomiaTie", turn: a.turn });
+	}
+}
+
+function renderTiebreak(panel: HTMLElement, a: Anomia, me: string, online: boolean) {
+	const tie = a.tiebreak;
+	panel.hidden = !tie || (tie.revealed ? !tie.topic : tie.drawer !== me && !a.duel?.includes(me));
+	panel.replaceChildren();
+	if (!tie || panel.hidden) {
+		return;
+	}
+	panel.classList.toggle("revealed", !!tie.topic);
+	if (tie.topic) {
+		const face = createTableFace(null, tie.topic);
+		face.classList.add("anomia-current");
+		const label = face.querySelector(".anomia-table-symbol");
+		if (label) {
+			label.textContent = "平手加賽";
+		}
+		panel.append(face);
+		fitFace(panel);
+	} else if (tie.drawer === me || (!tie.drawer && a.duel?.includes(me))) {
+		const reveal = document.createElement("button");
+		reveal.className = "primary";
+		reveal.textContent = "翻開加賽題";
+		reveal.disabled = !online;
+		reveal.onclick = () => send({ type: "anomiaTieDraw", turn: a.turn });
+		panel.append(reveal);
+	} else {
+		const name = setupRoom?.players.find((p) => p.id === tie.drawer)?.name ?? "其他玩家";
+		panel.textContent = `等待「${name}」翻開加賽題`;
+	}
+}
+
+function confirmOutcome(a: Anomia, me: string) {
+	if (window.confirm("確定你贏了嗎？")) {
+		send({ type: "anomiaResult", turn: a.turn, winner: me });
 	}
 }
 
 function createTableFace(card: AnomiaCard | null, topic: string) {
 	const face = document.createElement("div");
 	face.className = "anomia-table-face";
+	face.dataset.lines = String(topic.split("\n").length);
 	const top = document.createElement("strong");
 	top.className = "anomia-table-top";
-	top.textContent = topic;
+	renderTopic(top, topic, setupRoom?.anomia?.language);
 	const symbol = document.createElement("div");
 	symbol.className = "anomia-table-symbol";
 	if (card) {
@@ -633,9 +828,65 @@ function createTableFace(card: AnomiaCard | null, topic: string) {
 	}
 	const bottom = document.createElement("strong");
 	bottom.className = "anomia-table-bottom";
-	bottom.textContent = topic;
+	renderTopic(bottom, topic, setupRoom?.anomia?.language);
 	face.append(top, symbol, bottom);
 	return face;
+}
+
+// Use the taller of the two text blocks to fit both reading directions.
+function fitFace(stage: HTMLElement) {
+	const face = stage.querySelector<HTMLElement>(".anomia-current");
+	if (
+		!face ||
+		!stage.clientHeight ||
+		(face.dataset.lines === "1" && !stage.classList.contains("anomia-tiebreak"))
+	) {
+		return;
+	}
+	const labels = face.querySelectorAll<HTMLElement>(".anomia-table-top, .anomia-table-bottom");
+	const symbol = face.querySelector<HTMLElement>(".anomia-table-symbol");
+	const available = (face.clientHeight - (symbol?.offsetHeight ?? 0) - 8) / 2 - 6;
+	const english = face.querySelector(".topic-english");
+	const maxSize = Math.min(88, Math.floor(face.clientWidth * 0.16));
+	function fit(property: string, minimum: number, maximum: number) {
+		let low = minimum,
+			high = maximum;
+		while (low < high) {
+			const size = Math.ceil((low + high) / 2);
+			face?.style.setProperty(property, size + "px");
+			if (
+				Array.from(labels).every(
+					(label) =>
+						label.offsetHeight <= available && label.scrollWidth <= (face?.clientWidth ?? 0) - 16,
+				)
+			) {
+				low = size;
+			} else {
+				high = size - 1;
+			}
+		}
+		face?.style.setProperty(property, low + "px");
+		return low;
+	}
+	// Reserve one line irrespective of English length when sizing the Chinese text.
+	face.style.removeProperty("--english-size");
+	face.classList.toggle("measuring", !!english);
+	const chinese = fit("--topic-size", 10, maxSize);
+	face.classList.remove("measuring");
+	if (english) {
+		fit("--english-size", Math.min(chinese, Math.max(10, Math.floor(chinese * 0.48))), chinese);
+	}
+}
+window.addEventListener("resize", () => {
+	fitEnglish(get("anomiaOwnCard"));
+	fitEnglish(get("anomiaPlayers"));
+});
+function fitTableText() {
+	fitFace(get("anomiaTableCard"));
+}
+for (const id of ["anomiaTableCard", "anomiaTableTiebreak", "anomiaOnlineTie"]) {
+	const stage = get(id);
+	new ResizeObserver(() => fitFace(stage)).observe(stage);
 }
 
 function renderTableCard(a: Anomia, card: AnomiaCard | null, topic: string) {
@@ -657,6 +908,10 @@ function renderTableCard(a: Anomia, card: AnomiaCard | null, topic: string) {
 		} else if (draw) {
 			current?.classList.remove("anomia-current");
 			incoming.classList.add("anomia-current", "anomia-deal-in");
+			if (!card.wild) {
+				incoming.querySelector(".anomia-symbols")?.classList.add("anomia-grow");
+				incoming.style.setProperty("--grow-delay", dealMs + "ms");
+			}
 			stage.append(incoming);
 			incoming.addEventListener(
 				"animationend",
@@ -677,6 +932,7 @@ function renderTableCard(a: Anomia, card: AnomiaCard | null, topic: string) {
 			stage.replaceChildren(incoming);
 		}
 		previousTableCardSignature = signature;
+		fitTableText();
 	}
 	previousTableDrawCount = a.drawCount;
 	previousTablePhase = a.phase;
@@ -690,12 +946,13 @@ function renderTable(
 	emptyPrompt: string,
 ) {
 	const mine = a.players.find((player) => player.id === me);
-	const own = mine?.top ?? null;
+	const own = displayedCard(a, me);
 	const duel = a.duel;
 	const clashing = !!duel?.includes(me);
 	const topic = own ? (own.wild ? "變色牌" : (own.topic ?? "")) : emptyPrompt;
 	const stage = get("anomiaTableCard");
-	stage.hidden = a.phase === "finished";
+	renderTiebreak(get("anomiaTableTiebreak"), a, me, online);
+	stage.hidden = completedTurn === a.turn;
 	stage.classList.toggle("clash", clashing && clashVisible);
 	renderTableCard(a, own, topic);
 	stage
@@ -715,24 +972,20 @@ function renderTable(
 		);
 	}
 	previousTableScore = score;
-	get("anomiaTableRemaining").textContent = `還剩 ${a.drawCount} 題`;
+	get("anomiaTableRemaining").textContent = `還剩 ${a.drawCount} 張`;
 
 	const controls = get("anomiaTableControls");
-	controls.hidden = a.phase === "finished";
+	controls.hidden = completedTurn === a.turn;
 	const draw = get<HTMLButtonElement>("anomiaTableDraw");
 	draw.hidden = a.phase !== "play";
 	draw.disabled = !online || a.phase !== "play" || a.active !== me;
 	draw.onclick = () => send({ type: "anomiaDraw", turn: a.turn });
 	const win = get<HTMLButtonElement>("anomiaTableWin");
-	const lose = get<HTMLButtonElement>("anomiaTableLose");
 	win.hidden = !clashing || !clashVisible;
-	lose.hidden = !clashing || !clashVisible;
-	win.disabled = !online;
-	lose.disabled = !online;
-	win.onclick = () => confirmOutcome(a, me, me);
-	lose.onclick = () => {
-		if (duel) {
-			confirmOutcome(a, me, duel.find((id) => id !== me) ?? "");
-		}
-	};
+	win.disabled = !online || (!!a.tiebreak && !a.tiebreak.revealed);
+	win.onclick = () => confirmOutcome(a, me);
+	const tie = get<HTMLButtonElement>("anomiaTableTie");
+	tie.hidden = win.hidden;
+	tie.disabled = win.disabled;
+	tie.onclick = () => confirmTie(a);
 }

@@ -1,4 +1,4 @@
-import { avatars } from "./protocol";
+import { avatars, countdownMs, revealMs } from "./protocol";
 import {
 	topicCounts,
 	advance,
@@ -6,6 +6,7 @@ import {
 	pool,
 	play,
 	removeSeat,
+	syncWheelSeats,
 	start,
 	tick,
 } from "./games/wheel";
@@ -17,7 +18,9 @@ import {
 	isAnomiaCommand,
 	pool as anomiaPool,
 	removeAnomiaSeat,
+	syncAnomiaSeats,
 	resolveAnomia,
+	tieAnomia,
 	startAnomia,
 } from "./games/anomia";
 import type { AnomiaMatch } from "./games/anomia";
@@ -27,6 +30,7 @@ import type { Game } from "./games/registry";
 import type { Command, Update } from "./protocol";
 
 type Member = {
+	away?: boolean;
 	ready: boolean;
 	avatar: number;
 	id: string;
@@ -35,9 +39,60 @@ type Member = {
 	connection: string | null;
 	expires: number;
 };
-type State = { match?: Match; anomia?: AnomiaMatch; members: Array<Member>; game: Game | null };
+type State = {
+	matchId?: string;
+	actingHost?: string;
+	match?: Match;
+	anomia?: AnomiaMatch;
+	members: Array<Member>;
+	game: Game | null;
+	preview?: Game;
+};
 type Attachment = { key: string; create: boolean; deadline: number };
 const grace = 5 * 60_000;
+
+function running(state: State) {
+	const board = state.anomia?.board ?? state.match?.board;
+	return !!board && board.phase !== "finished";
+}
+
+function syncHost(state: State, online: ReadonlySet<string>) {
+	if (!running(state)) {
+		delete state.actingHost;
+		delete state.matchId;
+		return;
+	}
+	state.matchId ??= crypto.randomUUID();
+	const owner = state.members[0];
+	if (!owner || online.has(owner.id)) {
+		delete state.actingHost;
+		return;
+	}
+	const candidates = state.anomia?.board.players ?? Object.keys(state.match?.board.scores ?? {});
+	if (
+		!state.actingHost ||
+		!candidates.includes(state.actingHost) ||
+		!online.has(state.actingHost)
+	) {
+		const start = candidates.indexOf(state.actingHost ?? owner.id) + 1;
+		state.actingHost = [...candidates.slice(start), ...candidates.slice(0, start)].find((id) =>
+			online.has(id),
+		);
+	}
+}
+
+function resetGame(state: State, game: Game | null) {
+	for (const member of state.members) {
+		member.ready = false;
+		member.away = false;
+	}
+	state.game = game;
+	delete state.preview;
+	delete state.match;
+	delete state.anomia;
+	delete state.actingHost;
+	delete state.matchId;
+}
 
 function send(ws: WebSocket, data: Update) {
 	if (ws.readyState === WebSocket.OPEN) {
@@ -80,6 +135,18 @@ function isCommand(input: unknown): input is Command {
 						input.avatar >= 0 &&
 						input.avatar < avatars.length))
 			);
+		case "away":
+			return "away" in input && typeof input.away === "boolean";
+		case "reorder":
+			return (
+				"matchId" in input &&
+				typeof input.matchId === "string" &&
+				"ids" in input &&
+				Array.isArray(input.ids) &&
+				input.ids.every((id: unknown) => typeof id === "string")
+			);
+		case "endGame":
+			return "matchId" in input && typeof input.matchId === "string";
 		case "ready":
 			return "ready" in input && typeof input.ready === "boolean";
 		case "resume":
@@ -141,9 +208,41 @@ export class Room extends DurableObject {
 			}
 			return this.enter(ws, info, state, cmd);
 		}
-		if (cmd.type === "leave") {
+		const managesGame = player.id === (state.actingHost ?? state.members[0].id) && !player.away;
+		if (cmd.type === "reorder") {
+			if (!running(state) || cmd.matchId !== state.matchId) {
+				return send(ws, { type: "error", message: "本局已結束" });
+			}
+			if (!managesGame) {
+				return send(ws, { type: "error", message: "只有目前的房主能修改玩家順序" });
+			}
+			const cards = state.anomia?.board;
+			const wheel = state.match?.board;
+			const ids = cards?.players ?? Object.keys(wheel?.scores ?? {});
+			const order = new Set(cmd.ids);
+			if (cmd.ids.length !== ids.length || !ids.every((id) => order.has(id))) {
+				return send(ws, { type: "error", message: "玩家已變動，請重新調整順序" });
+			}
+			if (cards) {
+				cards.players = [...cmd.ids];
+				cards.playerOrder = [...cmd.ids];
+			}
+			if (wheel) {
+				wheel.scores = Object.fromEntries(cmd.ids.map((id) => [id, wheel.scores[id]]));
+			}
+		} else if (cmd.type === "endGame") {
+			if (!running(state) || cmd.matchId !== state.matchId) {
+				return send(ws, { type: "error", message: "本局已結束" });
+			}
+			if (!managesGame) {
+				return send(ws, { type: "error", message: "只有目前的房主能結束遊戲" });
+			}
+			resetGame(state, state.game);
+		} else if (cmd.type === "leave") {
 			state.members = state.members.filter((m) => m !== player);
 			ws.close(1000, "left");
+		} else if (cmd.type === "away") {
+			player.away = cmd.away && running(state);
 		} else if (cmd.type === "ready") {
 			if (
 				(state.game !== "letter-wheel" && state.game !== "word-turn") ||
@@ -158,21 +257,15 @@ export class Room extends DurableObject {
 			if (player !== state.members[0]) {
 				return send(ws, { type: "error", message: "只有房主能切換遊戲" });
 			}
-			if (
-				(state.match && state.match.board.phase !== "finished") ||
-				(state.anomia && state.anomia.board.phase !== "finished")
-			) {
+			if (running(state)) {
 				return send(ws, { type: "error", message: "遊戲進行中" });
 			}
 			if (cmd.game && !games.some((g) => g.id === cmd.game && g.available)) {
-				return send(ws, { type: "error", message: "尚未開放" });
+				resetGame(state, null);
+				state.preview = cmd.game;
+			} else {
+				resetGame(state, cmd.game);
 			}
-			for (const member of state.members) {
-				member.ready = false;
-			}
-			state.game = cmd.game;
-			delete state.match;
-			delete state.anomia;
 		} else if (isWheelCommand(cmd) && state.game === "letter-wheel") {
 			const now = Date.now();
 			if (state.match && tick(state.match, now)) {
@@ -197,11 +290,11 @@ export class Room extends DurableObject {
 					member.ready = false;
 				}
 			} else if (cmd.type === "next") {
-				if (!state.match || !advance(state.match, cmd.turn, player === state.members[0], now)) {
+				if (!state.match || !advance(state.match, cmd.turn, managesGame, now)) {
 					return send(ws, { type: "error", message: "請等待房主進入下一題" });
 				}
 			} else if (state.match) {
-				const message = play(state.match.board, cmd, player.id, now, player === state.members[0]);
+				const message = play(state.match.board, cmd, player.id, now, managesGame);
 				if (message) {
 					return send(ws, { type: "error", message });
 				}
@@ -228,6 +321,7 @@ export class Room extends DurableObject {
 					return send(ws, { type: "error", message: "題庫題數不足，請增加分類或減少題數" });
 				}
 				const match = startAnomia(cmd, cmd.mode === "table" ? cmd.playerOrder : ids);
+				match.board.startsAt = Date.now() + countdownMs;
 				state.anomia = match;
 				for (const member of state.members) {
 					member.ready = false;
@@ -240,7 +334,10 @@ export class Room extends DurableObject {
 					return send(ws, { type: "error", message });
 				}
 			} else {
-				const message = resolveAnomia(state.anomia, cmd.turn, cmd.winner, player.id);
+				const message =
+					cmd.type === "anomiaResult"
+						? resolveAnomia(state.anomia, cmd.turn, cmd.winner, player.id)
+						: tieAnomia(state.anomia, cmd.turn, player.id, cmd.type);
 				if (message) {
 					return send(ws, { type: "error", message });
 				}
@@ -294,6 +391,7 @@ export class Room extends DurableObject {
 		} else {
 			return reject(ws, "請先加入房間");
 		}
+		member.away = false;
 		member.connection = info.key;
 		member.expires = 0;
 		ws.serializeAttachment({ ...info, deadline: 0 });
@@ -354,13 +452,14 @@ export class Room extends DurableObject {
 
 	private publish(state: State) {
 		// The first remaining seat owns the room. Never broadcast resume tokens.
-		const players = state.members.map(({ id, name, connection, avatar, ready }) => ({
+		const players = state.members.map(({ id, name, connection, avatar, ready, away }) => ({
 			ready: !!ready,
 			avatar: avatar ?? 0,
 			id,
 			name,
-			online: !!connection,
+			online: !!connection && !away,
 		}));
+		const online = new Set(players.filter((p) => p.online).map((p) => p.id));
 		const now = Date.now();
 		if (state.match) {
 			const board = state.match.board;
@@ -370,39 +469,59 @@ export class Room extends DurableObject {
 				}
 			}
 			if (Object.keys(board.scores).length < 2) {
-				delete state.match;
+				resetGame(state, state.game);
 			} else {
 				tick(state.match, now);
+				syncWheelSeats(board, online, now);
 			}
 		}
 		if (state.anomia) {
 			const currentIds = new Set(players.map((p) => p.id));
-			for (const id of state.anomia.board.players) {
-				if (!currentIds.has(id)) {
-					removeAnomiaSeat(state.anomia, id);
-				}
+			for (const id of state.anomia.board.players.filter((id) => !currentIds.has(id))) {
+				removeAnomiaSeat(state.anomia, id);
 			}
 			if (state.anomia.board.players.length < 2) {
-				delete state.anomia;
+				resetGame(state, state.game);
+			} else {
+				syncAnomiaSeats(state.anomia, online);
 			}
 		}
+		if (!running(state)) {
+			state.members.forEach((member, index) => {
+				member.away = false;
+				players[index].online = !!member.connection;
+			});
+		}
+		syncHost(state, online);
 		if (players.length) {
 			this.ctx.storage.kv.put("room", state);
+			const wheel = state.match?.board;
+			const startsAt =
+				wheel?.phase === "intro" && wheel.round === 1
+					? wheel.deadline - revealMs
+					: state.anomia?.board.startsAt;
 			const room = {
+				...(startsAt && startsAt > now ? { startsAt } : null),
 				code: this.code,
 				host: players[0].id,
+				actingHost: state.actingHost,
+				matchId: state.matchId,
 				players,
 				game: state.game,
+				preview: state.preview,
 				...(state.game === "letter-wheel" && !state.match ? { topicCounts } : null),
 				...(state.game === "word-turn" && !state.anomia ? { anomiaTopicCounts } : null),
 				...(state.match ? { wheel: state.match.board, now } : null),
-				...(state.game === "word-turn" && state.anomia
-					? { anomia: anomiaSnapshot(state.anomia) }
-					: null),
 			};
 			for (const ws of this.ctx.getWebSockets()) {
-				if (state.members.some((m) => m.connection === attachment(ws).key)) {
-					send(ws, { type: "state", room });
+				const member = state.members.find((m) => m.connection === attachment(ws).key);
+				if (member) {
+					send(ws, {
+						type: "state",
+						room: state.anomia
+							? { ...room, anomia: anomiaSnapshot(state.anomia, member.id), now }
+							: room,
+					});
 				}
 			}
 		} else {
